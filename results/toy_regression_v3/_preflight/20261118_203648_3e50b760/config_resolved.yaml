@@ -1,0 +1,569 @@
+version: 3
+smoke: true
+comparisons:
+  epoch_B5:
+  - I
+  - H
+  - A
+  - M
+  - K
+  - V2-A
+  batch_E500:
+  - C
+  - A
+  - J
+  batch_E300:
+  - B
+  - H
+  batch_E200:
+  - D
+  - I
+  batch_E600:
+  - G
+  - M
+  batch_E3000:
+  - E
+  - V2-A
+  matched_10000_steps:
+  - C
+  - K
+  decay_B20:
+  - F
+  - D
+  decay_B5:
+  - L
+  - V2-A
+  source_budgets_doug:
+  - B
+  - C
+  source_budgets_mpritz:
+  - G
+  - D
+  mixed_LR:
+  - N
+  - C
+  historical_LR_B5:
+  - V2-A
+  - V1
+  historical_full_batch_LR:
+  - V2-C
+  - V2-B
+arms:
+  v3_a_marco_b5_e500:
+    label: A
+    source: R2
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_a_marco_b5_e500
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_b_doug_b1_e300:
+    label: B
+    source: R1
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_b_doug_b1_e300
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 1
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_c_doug_b1_e500:
+    label: C
+    source: R1
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_c_doug_b1_e500
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 1
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_d_mpritz_b20_e200:
+    label: D
+    source: R3
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_d_mpritz_b20_e200
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 20
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_e_b1_e3000:
+    label: E
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_e_b1_e3000
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 1
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_f_mpritz_wd_b20_e200:
+    label: F
+    source: R3
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_f_mpritz_wd_b20_e200
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 20
+      shuffle: true
+      weight_decay: 4.0e-05
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_g_mpritz_b20_e600:
+    label: G
+    source: R3
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_g_mpritz_b20_e600
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 20
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_h_b5_e300:
+    label: H
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_h_b5_e300
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_i_b5_e200:
+    label: I
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_i_b5_e200
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_j_b20_e500:
+    label: J
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_j_b20_e500
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 20
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_k_b5_e2500:
+    label: K
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_k_b5_e2500
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_l_b5_e3000_wd:
+    label: L
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_l_b5_e3000_wd
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 4.0e-05
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_m_b5_e600:
+    label: M
+    source: control
+    exploratory: false
+    mse_learning_rate: 0.1
+    config:
+      experiment: v3_m_b5_e600
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 5
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto
+  v3_n_doug_mixed_lr_b1_e500:
+    label: N
+    source: R1
+    exploratory: true
+    mse_learning_rate: 0.01
+    config:
+      experiment: v3_n_doug_mixed_lr_b1_e500
+      smoke: true
+      outer_seeds:
+      - 42
+      train_size: 20
+      train_x_min: -4.0
+      train_x_max: 4.0
+      noise_std: 3.0
+      hidden_dim: 100
+      ensemble_size: 5
+      optimizer: adam
+      learning_rate: 0.1
+      max_epochs: 1
+      batch_size: 1
+      shuffle: true
+      weight_decay: 0.0
+      variance_floor: 1.0e-06
+      fgsm_epsilon_fraction: 0.01
+      plot_min: -6.0
+      plot_max: 6.0
+      plot_points: 601
+      plot_sigma_multiplier: 3.0
+      n_test_in: 2000
+      n_test_ood: 2000
+      save_checkpoints: true
+      save_per_member_predictions: true
+      checkpoint_interval: 1
+      progress_interval: 1
+      deterministic: false
+      gradient_clip: null
+      device: auto

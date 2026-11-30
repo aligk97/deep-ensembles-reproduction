@@ -24,12 +24,15 @@ def mean_scores(totals, count):
 @torch.inference_mode()
 def evaluate(model, loader, device):
     model.eval()
-    totals = torch.zeros(3, dtype=torch.float64, device=device)
+    device = torch.device(device)
+    # MPS has no float64 support. Keep the original metric precision on CPU.
+    score_device = torch.device("cpu") if device.type == "mps" else device
+    totals = torch.zeros(3, dtype=torch.float64, device=score_device)
     count = 0
     for images, labels in loader:
         images = images.to(device, non_blocking=loader.pin_memory)
-        labels = labels.to(device, non_blocking=loader.pin_memory)
-        logits = model(images).double()
+        labels = labels.to(score_device, non_blocking=loader.pin_memory)
+        logits = model(images).to(score_device).double()
         if logits.shape != (len(labels), 10):
             raise ValueError("Expected ten logits per MNIST image")
         log_probs = logits.log_softmax(dim=1)

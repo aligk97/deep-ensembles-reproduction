@@ -1,0 +1,289 @@
+lr,method,dataset,M,setting,mean,std
+0.001,ensemble,MNIST,1,hist128,0.0,0.0
+0.001,ensemble,MNIST,1,hist24,0.0,0.0
+0.001,ensemble,MNIST,1,hist48,0.0,0.0
+0.001,ensemble,MNIST,1,hist96,0.0,0.0
+0.001,ensemble,MNIST,1,reflected Scott,0.0,0.0
+0.001,ensemble,MNIST,1,reflected Scott x0.5,0.0,0.0
+0.001,ensemble,MNIST,1,reflected Scott x2,0.0,0.0
+0.001,ensemble,MNIST,1,reflected Silverman,0.0,0.0
+0.001,ensemble,MNIST,1,uncorrected Scott,0.00037476970914613337,0.0006491201773789135
+0.001,ensemble,MNIST,1,uncorrected Scott x0.5,0.0,0.0
+0.001,ensemble,MNIST,1,uncorrected Scott x2,0.0011243091274384,0.0
+0.001,ensemble,MNIST,1,uncorrected Silverman,0.00037476970914613337,0.0006491201773789135
+0.001,ensemble,MNIST,3,hist128,0.0,0.0
+0.001,ensemble,MNIST,3,hist24,0.0,0.0
+0.001,ensemble,MNIST,3,hist48,0.0,0.0
+0.001,ensemble,MNIST,3,hist96,0.0,0.0
+0.001,ensemble,MNIST,3,reflected Scott,0.0,0.0
+0.001,ensemble,MNIST,3,reflected Scott x0.5,0.0,0.0
+0.001,ensemble,MNIST,3,reflected Scott x2,0.0,0.0
+0.001,ensemble,MNIST,3,reflected Silverman,0.0,0.0
+0.001,ensemble,MNIST,3,uncorrected Scott,0.0011243091274384,0.0
+0.001,ensemble,MNIST,3,uncorrected Scott x0.5,0.0,0.0
+0.001,ensemble,MNIST,3,uncorrected Scott x2,0.0011243091274384,0.0
+0.001,ensemble,MNIST,3,uncorrected Silverman,0.0011243091274384,0.0
+0.001,ensemble,MNIST,5,hist128,0.0,0.0
+0.001,ensemble,MNIST,5,hist24,0.0,0.0
+0.001,ensemble,MNIST,5,hist48,0.0,0.0
+0.001,ensemble,MNIST,5,hist96,0.0,0.0
+0.001,ensemble,MNIST,5,reflected Scott,0.0,0.0
+0.001,ensemble,MNIST,5,reflected Scott x0.5,0.0,0.0
+0.001,ensemble,MNIST,5,reflected Scott x2,0.0,0.0
+0.001,ensemble,MNIST,5,reflected Silverman,0.0,0.0
+0.001,ensemble,MNIST,5,uncorrected Scott,0.0011243091274384,0.0
+0.001,ensemble,MNIST,5,uncorrected Scott x0.5,0.0011243091274384,0.0
+0.001,ensemble,MNIST,5,uncorrected Scott x2,0.0022486182548769,0.0
+0.001,ensemble,MNIST,5,uncorrected Silverman,0.0011243091274384,0.0
+0.001,ensemble,NotMNIST,1,hist128,0.0,0.0
+0.001,ensemble,NotMNIST,1,hist24,0.0,0.0
+0.001,ensemble,NotMNIST,1,hist48,0.0,0.0
+0.001,ensemble,NotMNIST,1,hist96,0.0,0.0
+0.001,ensemble,NotMNIST,1,reflected Scott,0.0,0.0
+0.001,ensemble,NotMNIST,1,reflected Scott x0.5,0.0,0.0
+0.001,ensemble,NotMNIST,1,reflected Scott x2,0.0,0.0
+0.001,ensemble,NotMNIST,1,reflected Silverman,0.0,0.0
+0.001,ensemble,NotMNIST,1,uncorrected Scott,0.008619703310361734,0.0012982403547579415
+0.001,ensemble,NotMNIST,1,uncorrected Scott x0.5,0.0044972365097539,0.0
+0.001,ensemble,NotMNIST,1,uncorrected Scott x2,0.0168646369115774,0.002248618254877001
+0.001,ensemble,NotMNIST,1,uncorrected Silverman,0.008619703310361734,0.0012982403547579415
+0.001,ensemble,NotMNIST,3,hist128,0.4197420742437063,0.36350729933222353
+0.001,ensemble,NotMNIST,3,hist24,0.3837641821656743,0.332349530818033
+0.001,ensemble,NotMNIST,3,hist48,0.4157445306794805,0.360045325052869
+0.001,ensemble,NotMNIST,3,hist96,0.41574453067948053,0.3600453250528691
+0.001,ensemble,NotMNIST,3,reflected Scott,0.4369814808644299,0.3784437438350762
+0.001,ensemble,NotMNIST,3,reflected Scott x0.5,0.4306103958089451,0.3729233552539099
+0.001,ensemble,NotMNIST,3,reflected Scott x2,0.44822457213881495,0.38818037892946616
+0.001,ensemble,NotMNIST,3,reflected Silverman,0.43773102028272226,0.37909285257357583
+0.001,ensemble,NotMNIST,3,uncorrected Scott,0.6569713001332296,0.003434821120677828
+0.001,ensemble,NotMNIST,3,uncorrected Scott x0.5,0.6472272876954293,0.0028294492554081178
+0.001,ensemble,NotMNIST,3,uncorrected Scott x2,0.676084555299684,0.006869642241355532
+0.001,ensemble,NotMNIST,3,uncorrected Silverman,0.658095609260668,0.003434821120677731
+0.001,ensemble,NotMNIST,5,hist128,0.5696499579021729,0.5282546225105543
+0.001,ensemble,NotMNIST,5,hist24,0.5436659247347054,0.49233120740238273
+0.001,ensemble,NotMNIST,5,hist48,0.3837641821656744,0.3459203591212105
+0.001,ensemble,NotMNIST,5,hist96,0.5676511861200599,0.5234798179367529
+0.001,ensemble,NotMNIST,5,reflected Scott,0.5703994973204651,0.5257156150116167
+0.001,ensemble,NotMNIST,5,reflected Scott x0.5,0.5771453520850961,0.5347202074983815
+0.001,ensemble,NotMNIST,5,reflected Scott x2,0.5591564060460801,0.5185617110567043
+0.001,ensemble,NotMNIST,5,reflected Silverman,0.5696499579021728,0.5247216263976967
+0.001,ensemble,NotMNIST,5,uncorrected Scott,0.9073174658428687,0.20095905243755122
+0.001,ensemble,NotMNIST,5,uncorrected Scott x0.5,0.5793939703399731,0.5310814725030734
+0.001,ensemble,NotMNIST,5,uncorrected Scott x2,0.8915771380587296,0.20686065833631465
+0.001,ensemble,NotMNIST,5,uncorrected Silverman,0.9065679264245764,0.20024489504957607
+0.001,fgsm,MNIST,1,hist128,0.0,0.0
+0.001,fgsm,MNIST,1,hist24,0.0,0.0
+0.001,fgsm,MNIST,1,hist48,0.0,0.0
+0.001,fgsm,MNIST,1,hist96,0.0,0.0
+0.001,fgsm,MNIST,1,reflected Scott,0.0,0.0
+0.001,fgsm,MNIST,1,reflected Scott x0.5,0.0,0.0
+0.001,fgsm,MNIST,1,reflected Scott x2,0.0,0.0
+0.001,fgsm,MNIST,1,reflected Silverman,0.0,0.0
+0.001,fgsm,MNIST,1,uncorrected Scott,0.0011243091274384,0.0
+0.001,fgsm,MNIST,1,uncorrected Scott x0.5,0.00037476970914613337,0.0006491201773789135
+0.001,fgsm,MNIST,1,uncorrected Scott x2,0.0011243091274384,0.0
+0.001,fgsm,MNIST,1,uncorrected Silverman,0.0011243091274384,0.0
+0.001,fgsm,MNIST,3,hist128,0.0,0.0
+0.001,fgsm,MNIST,3,hist24,0.0,0.0
+0.001,fgsm,MNIST,3,hist48,0.0,0.0
+0.001,fgsm,MNIST,3,hist96,0.0,0.0
+0.001,fgsm,MNIST,3,reflected Scott,0.0,0.0
+0.001,fgsm,MNIST,3,reflected Scott x0.5,0.0,0.0
+0.001,fgsm,MNIST,3,reflected Scott x2,0.0,0.0
+0.001,fgsm,MNIST,3,reflected Silverman,0.0,0.0
+0.001,fgsm,MNIST,3,uncorrected Scott,0.0011243091274384,0.0
+0.001,fgsm,MNIST,3,uncorrected Scott x0.5,0.0011243091274384,0.0
+0.001,fgsm,MNIST,3,uncorrected Scott x2,0.0022486182548769,0.0
+0.001,fgsm,MNIST,3,uncorrected Silverman,0.0011243091274384,0.0
+0.001,fgsm,MNIST,5,hist128,0.0,0.0
+0.001,fgsm,MNIST,5,hist24,0.0,0.0
+0.001,fgsm,MNIST,5,hist48,0.0,0.0
+0.001,fgsm,MNIST,5,hist96,0.0,0.0
+0.001,fgsm,MNIST,5,reflected Scott,0.0,0.0
+0.001,fgsm,MNIST,5,reflected Scott x0.5,0.0,0.0
+0.001,fgsm,MNIST,5,reflected Scott x2,0.0,0.0
+0.001,fgsm,MNIST,5,reflected Silverman,0.0,0.0
+0.001,fgsm,MNIST,5,uncorrected Scott,0.0011243091274384,0.0
+0.001,fgsm,MNIST,5,uncorrected Scott x0.5,0.0011243091274384,0.0
+0.001,fgsm,MNIST,5,uncorrected Scott x2,0.0022486182548769,0.0
+0.001,fgsm,MNIST,5,uncorrected Silverman,0.0011243091274384,0.0
+0.001,fgsm,NotMNIST,1,hist128,0.0,0.0
+0.001,fgsm,NotMNIST,1,hist24,0.0,0.0
+0.001,fgsm,NotMNIST,1,hist48,0.0,0.0
+0.001,fgsm,NotMNIST,1,hist96,0.0,0.0
+0.001,fgsm,NotMNIST,1,reflected Scott,0.0,0.0
+0.001,fgsm,NotMNIST,1,reflected Scott x0.5,0.0,0.0
+0.001,fgsm,NotMNIST,1,reflected Scott x2,0.0,0.0
+0.001,fgsm,NotMNIST,1,reflected Silverman,0.0,0.0
+0.001,fgsm,NotMNIST,1,uncorrected Scott,0.02735818876767007,0.0017174105603388933
+0.001,fgsm,NotMNIST,1,uncorrected Scott x0.5,0.013866479238408067,0.0012982403547579428
+0.001,fgsm,NotMNIST,1,uncorrected Scott x2,0.054716377535340234,0.0032456008868948557
+0.001,fgsm,NotMNIST,1,uncorrected Silverman,0.028482497895108566,0.0017174105603388915
+0.001,fgsm,NotMNIST,3,hist128,0.0,0.0
+0.001,fgsm,NotMNIST,3,hist24,0.2238624395966434,0.3877411192877052
+0.001,fgsm,NotMNIST,3,hist48,0.0,0.0
+0.001,fgsm,NotMNIST,3,hist96,0.0,0.0
+0.001,fgsm,NotMNIST,3,reflected Scott,0.0,0.0
+0.001,fgsm,NotMNIST,3,reflected Scott x0.5,0.0,0.0
+0.001,fgsm,NotMNIST,3,reflected Scott x2,0.2552181719285393,0.442050840795079
+0.001,fgsm,NotMNIST,3,reflected Silverman,0.2391030744352541,0.41413867316778324
+0.001,fgsm,NotMNIST,3,uncorrected Scott,0.7161849141783239,0.012519776585113126
+0.001,fgsm,NotMNIST,3,uncorrected Scott x0.5,0.2439750806541542,0.3914210816829981
+0.001,fgsm,NotMNIST,3,uncorrected Scott x2,0.7634058975307408,0.008107508416903386
+0.001,fgsm,NotMNIST,3,uncorrected Silverman,0.7184335324332008,0.01184533167786402
+0.001,fgsm,NotMNIST,5,hist128,0.5096868044387862,0.8828034412354002
+0.001,fgsm,NotMNIST,5,hist24,0.5756462732485116,0.5341771342981626
+0.001,fgsm,NotMNIST,5,hist48,0.2238624395966434,0.3877411192877052
+0.001,fgsm,NotMNIST,5,hist96,0.22386243959664334,0.38774111928770516
+0.001,fgsm,NotMNIST,5,reflected Scott,0.23797876530781562,0.4121913126356464
+0.001,fgsm,NotMNIST,5,reflected Scott x0.5,0.23685445618037712,0.41024395210350945
+0.001,fgsm,NotMNIST,5,reflected Scott x2,0.8492281609252128,0.16620899283091756
+0.001,fgsm,NotMNIST,5,reflected Silverman,0.23797876530781562,0.4121913126356464
+0.001,fgsm,NotMNIST,5,uncorrected Scott,0.8233690509941275,0.21636549468669516
+0.001,fgsm,NotMNIST,5,uncorrected Scott x0.5,0.8173727356477887,0.2302089860619925
+0.001,fgsm,NotMNIST,5,uncorrected Scott x2,0.8492281609252128,0.16620899283091756
+0.001,fgsm,NotMNIST,5,uncorrected Silverman,0.8237438207032737,0.21499405121176465
+0.1,ensemble,MNIST,1,hist128,0.0,0.0
+0.1,ensemble,MNIST,1,hist24,0.0,0.0
+0.1,ensemble,MNIST,1,hist48,0.0,0.0
+0.1,ensemble,MNIST,1,hist96,0.0,0.0
+0.1,ensemble,MNIST,1,reflected Scott,0.0,0.0
+0.1,ensemble,MNIST,1,reflected Scott x0.5,0.0,0.0
+0.1,ensemble,MNIST,1,reflected Scott x2,0.0,0.0
+0.1,ensemble,MNIST,1,reflected Silverman,0.0,0.0
+0.1,ensemble,MNIST,1,uncorrected Scott,0.001124309127438499,0.0
+0.1,ensemble,MNIST,1,uncorrected Scott x0.5,0.0003747697091461663,0.0006491201773789707
+0.1,ensemble,MNIST,1,uncorrected Scott x2,0.0018738485457308318,0.0012982403547579413
+0.1,ensemble,MNIST,1,uncorrected Silverman,0.001124309127438499,0.0
+0.1,ensemble,MNIST,3,hist128,0.0,0.0
+0.1,ensemble,MNIST,3,hist24,0.0,0.0
+0.1,ensemble,MNIST,3,hist48,0.0,0.0
+0.1,ensemble,MNIST,3,hist96,0.0,0.0
+0.1,ensemble,MNIST,3,reflected Scott,0.0,0.0
+0.1,ensemble,MNIST,3,reflected Scott x0.5,0.0,0.0
+0.1,ensemble,MNIST,3,reflected Scott x2,0.0,0.0
+0.1,ensemble,MNIST,3,reflected Silverman,0.0,0.0
+0.1,ensemble,MNIST,3,uncorrected Scott,0.0014990788365846653,0.0006491201773789707
+0.1,ensemble,MNIST,3,uncorrected Scott x0.5,0.001124309127438499,0.0
+0.1,ensemble,MNIST,3,uncorrected Scott x2,0.0029981576731693306,0.0012982403547579413
+0.1,ensemble,MNIST,3,uncorrected Silverman,0.002248618254876998,0.001124309127438499
+0.1,ensemble,MNIST,5,hist128,0.0,0.0
+0.1,ensemble,MNIST,5,hist24,0.0,0.0
+0.1,ensemble,MNIST,5,hist48,0.0,0.0
+0.1,ensemble,MNIST,5,hist96,0.0,0.0
+0.1,ensemble,MNIST,5,reflected Scott,0.0,0.0
+0.1,ensemble,MNIST,5,reflected Scott x0.5,0.0,0.0
+0.1,ensemble,MNIST,5,reflected Scott x2,0.0,0.0
+0.1,ensemble,MNIST,5,reflected Silverman,0.0,0.0
+0.1,ensemble,MNIST,5,uncorrected Scott,0.0026233879640231643,0.0006491201773789706
+0.1,ensemble,MNIST,5,uncorrected Scott x0.5,0.0014990788365846653,0.0006491201773789707
+0.1,ensemble,MNIST,5,uncorrected Scott x2,0.003747697091461663,0.0006491201773789707
+0.1,ensemble,MNIST,5,uncorrected Silverman,0.0026233879640231643,0.0006491201773789706
+0.1,ensemble,NotMNIST,1,hist128,0.0,0.0
+0.1,ensemble,NotMNIST,1,hist24,0.0,0.0
+0.1,ensemble,NotMNIST,1,hist48,0.0,0.0
+0.1,ensemble,NotMNIST,1,hist96,0.0,0.0
+0.1,ensemble,NotMNIST,1,reflected Scott,0.0,0.0
+0.1,ensemble,NotMNIST,1,reflected Scott x0.5,0.0,0.0
+0.1,ensemble,NotMNIST,1,reflected Scott x2,0.0,0.0
+0.1,ensemble,NotMNIST,1,reflected Silverman,0.0,0.0
+0.1,ensemble,NotMNIST,1,uncorrected Scott,0.004122466800607829,0.0006491201773789709
+0.1,ensemble,NotMNIST,1,uncorrected Scott x0.5,0.0018738485457308318,0.0006491201773789707
+0.1,ensemble,NotMNIST,1,uncorrected Scott x2,0.008244933601215658,0.0012982403547579418
+0.1,ensemble,NotMNIST,1,uncorrected Silverman,0.004122466800607829,0.0006491201773789709
+0.1,ensemble,NotMNIST,3,hist128,0.6296131113655594,0.0
+0.1,ensemble,NotMNIST,3,hist24,0.5756462732485115,0.0
+0.1,ensemble,NotMNIST,3,hist48,0.6236167960192207,0.0
+0.1,ensemble,NotMNIST,3,hist96,0.6236167960192208,0.0
+0.1,ensemble,NotMNIST,3,reflected Scott,0.6498506756594523,0.0040537542084515986
+0.1,ensemble,NotMNIST,3,reflected Scott x0.5,0.42798700784492194,0.37064932649884985
+0.1,ensemble,NotMNIST,3,reflected Scott x2,0.6659657731527376,0.010139581309997094
+0.1,ensemble,NotMNIST,3,reflected Silverman,0.6509749847868909,0.0040537542084517365
+0.1,ensemble,NotMNIST,3,uncorrected Scott,0.6498506756594523,0.0040537542084515986
+0.1,ensemble,NotMNIST,3,uncorrected Scott x0.5,0.6427300511856752,0.0017174105603389354
+0.1,ensemble,NotMNIST,3,uncorrected Scott x2,0.6659657731527376,0.010139581309997094
+0.1,ensemble,NotMNIST,3,uncorrected Silverman,0.6509749847868909,0.0040537542084517365
+0.1,ensemble,NotMNIST,5,hist128,1.043358870262927,0.0
+0.1,ensemble,NotMNIST,5,hist24,1.0553515009556045,0.1661747654090163
+0.1,ensemble,NotMNIST,5,hist48,1.2152532435246355,0.1384789711741803
+0.1,ensemble,NotMNIST,5,hist96,1.1912679821392806,0.22156635387868867
+0.1,ensemble,NotMNIST,5,reflected Scott,1.0441084096812194,0.005546085226687063
+0.1,ensemble,NotMNIST,5,reflected Scott x0.5,1.0602235071745045,0.0019473605321369198
+0.1,ensemble,NotMNIST,5,reflected Scott x2,1.0396111731714655,0.014972038154173556
+0.1,ensemble,NotMNIST,5,reflected Silverman,1.041485021717196,0.006192211836325124
+0.1,ensemble,NotMNIST,5,uncorrected Scott,1.0441084096812194,0.005546085226687063
+0.1,ensemble,NotMNIST,5,uncorrected Scott x0.5,1.0602235071745045,0.0019473605321369198
+0.1,ensemble,NotMNIST,5,uncorrected Scott x2,1.0396111731714655,0.014972038154173556
+0.1,ensemble,NotMNIST,5,uncorrected Silverman,1.041485021717196,0.006192211836325124
+0.1,fgsm,MNIST,1,hist128,0.0,0.0
+0.1,fgsm,MNIST,1,hist24,0.0,0.0
+0.1,fgsm,MNIST,1,hist48,0.0,0.0
+0.1,fgsm,MNIST,1,hist96,0.0,0.0
+0.1,fgsm,MNIST,1,reflected Scott,0.0,0.0
+0.1,fgsm,MNIST,1,reflected Scott x0.5,0.0,0.0
+0.1,fgsm,MNIST,1,reflected Scott x2,0.0,0.0
+0.1,fgsm,MNIST,1,reflected Silverman,0.0,0.0
+0.1,fgsm,MNIST,1,uncorrected Scott,0.0018738485457308318,0.0006491201773789707
+0.1,fgsm,MNIST,1,uncorrected Scott x0.5,0.001124309127438499,0.0
+0.1,fgsm,MNIST,1,uncorrected Scott x2,0.0029981576731693306,0.0006491201773789707
+0.1,fgsm,MNIST,1,uncorrected Silverman,0.0018738485457308318,0.0006491201773789707
+0.1,fgsm,MNIST,3,hist128,0.0,0.0
+0.1,fgsm,MNIST,3,hist24,0.0,0.0
+0.1,fgsm,MNIST,3,hist48,0.0,0.0
+0.1,fgsm,MNIST,3,hist96,0.0,0.0
+0.1,fgsm,MNIST,3,reflected Scott,0.0,0.0
+0.1,fgsm,MNIST,3,reflected Scott x0.5,0.0,0.0
+0.1,fgsm,MNIST,3,reflected Scott x2,0.0,0.0
+0.1,fgsm,MNIST,3,reflected Silverman,0.0,0.0
+0.1,fgsm,MNIST,3,uncorrected Scott,0.002248618254876998,0.0
+0.1,fgsm,MNIST,3,uncorrected Scott x0.5,0.0014990788365846653,0.0006491201773789707
+0.1,fgsm,MNIST,3,uncorrected Scott x2,0.004122466800607829,0.0006491201773789707
+0.1,fgsm,MNIST,3,uncorrected Silverman,0.0026233879640231643,0.0006491201773789707
+0.1,fgsm,MNIST,5,hist128,0.0,0.0
+0.1,fgsm,MNIST,5,hist24,0.0,0.0
+0.1,fgsm,MNIST,5,hist48,0.0,0.0
+0.1,fgsm,MNIST,5,hist96,0.0,0.0
+0.1,fgsm,MNIST,5,reflected Scott,0.0,0.0
+0.1,fgsm,MNIST,5,reflected Scott x0.5,0.0,0.0
+0.1,fgsm,MNIST,5,reflected Scott x2,0.0,0.0
+0.1,fgsm,MNIST,5,reflected Silverman,0.0,0.0
+0.1,fgsm,MNIST,5,uncorrected Scott,0.003372927382315497,0.0
+0.1,fgsm,MNIST,5,uncorrected Scott x0.5,0.002248618254876998,0.0
+0.1,fgsm,MNIST,5,uncorrected Scott x2,0.004872006218900163,0.0006491201773789709
+0.1,fgsm,MNIST,5,uncorrected Silverman,0.003372927382315497,0.0
+0.1,fgsm,NotMNIST,1,hist128,0.0,0.0
+0.1,fgsm,NotMNIST,1,hist24,0.0,0.0
+0.1,fgsm,NotMNIST,1,hist48,0.0,0.0
+0.1,fgsm,NotMNIST,1,hist96,0.0,0.0
+0.1,fgsm,NotMNIST,1,reflected Scott,0.0,0.0
+0.1,fgsm,NotMNIST,1,reflected Scott x0.5,0.0,0.0
+0.1,fgsm,NotMNIST,1,reflected Scott x2,0.0,0.0
+0.1,fgsm,NotMNIST,1,reflected Silverman,0.0,0.0
+0.1,fgsm,NotMNIST,1,uncorrected Scott,0.03223019498657031,0.013876604452782798
+0.1,fgsm,NotMNIST,1,uncorrected Scott x0.5,0.01611509749328515,0.007228296381609071
+0.1,fgsm,NotMNIST,1,uncorrected Scott x2,0.06745854764630994,0.029080294159340554
+0.1,fgsm,NotMNIST,1,uncorrected Silverman,0.034104043532301134,0.014500246388788456
+0.1,fgsm,NotMNIST,3,hist128,0.0,0.0
+0.1,fgsm,NotMNIST,3,hist24,0.8314890613589611,0.19971721245680288
+0.1,fgsm,NotMNIST,3,hist48,0.4157445306794805,0.360045325052869
+0.1,fgsm,NotMNIST,3,hist96,0.0,0.0
+0.1,fgsm,NotMNIST,3,reflected Scott,0.46921167585100026,0.40635078643604483
+0.1,fgsm,NotMNIST,3,reflected Scott x0.5,0.0,0.0
+0.1,fgsm,NotMNIST,3,reflected Scott x2,0.8852060530032447,0.136580808722219
+0.1,fgsm,NotMNIST,3,reflected Silverman,0.610874625908251,0.5692795058000306
+0.1,fgsm,NotMNIST,3,uncorrected Scott,0.7517880365472096,0.08309498923340357
+0.1,fgsm,NotMNIST,3,uncorrected Scott x0.5,0.7337990905081936,0.10760721093693024
+0.1,fgsm,NotMNIST,3,uncorrected Scott x2,0.8852060530032447,0.136580808722219
+0.1,fgsm,NotMNIST,3,uncorrected Silverman,0.8919519077678758,0.21443771271582104
+0.1,fgsm,NotMNIST,5,hist128,0.8574730945264285,0.8137554465831911
+0.1,fgsm,NotMNIST,5,hist24,1.0553515009556045,0.0
+0.1,fgsm,NotMNIST,5,hist48,1.0073809781848952,0.0830873827045083
+0.1,fgsm,NotMNIST,5,hist96,0.847479235615864,0.8071079065341253
+0.1,fgsm,NotMNIST,5,reflected Scott,1.1051958722720443,0.023610491676208534
+0.1,fgsm,NotMNIST,5,reflected Scott x0.5,1.0422345611354886,0.07011399413531835
+0.1,fgsm,NotMNIST,5,reflected Scott x2,1.1213109697653296,0.016266905020296752
+0.1,fgsm,NotMNIST,5,reflected Silverman,1.1051958722720445,0.02273774493530476
+0.1,fgsm,NotMNIST,5,uncorrected Scott,1.1051958722720443,0.023610491676208534
+0.1,fgsm,NotMNIST,5,uncorrected Scott x0.5,1.0422345611354886,0.07011399413531835
+0.1,fgsm,NotMNIST,5,uncorrected Scott x2,1.1213109697653296,0.016266905020296752
+0.1,fgsm,NotMNIST,5,uncorrected Silverman,1.1051958722720445,0.02273774493530476

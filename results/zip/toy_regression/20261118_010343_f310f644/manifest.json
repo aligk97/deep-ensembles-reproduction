@@ -1,0 +1,126 @@
+{
+  "run_id": "20261118_010343_f310f644",
+  "timestamp_utc": "2026-11-18T01:03:43.554337+00:00",
+  "git": {
+    "commit": "2644d09a7b819a04ae726b321afc33e52a7df3e2",
+    "dirty": true
+  },
+  "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 scripts/run_toy.py --config configs/toy_default.yaml --output-dir outputs/toy_regression --device auto",
+  "config_hash": "f310f6446bd8f2aeeb9ed230ed2b6c7ceb9ee45f7e6b339a6b5fec15d732969d",
+  "smoke": false,
+  "outer_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "status": "completed",
+  "completed": {
+    "42": {
+      "mse_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      },
+      "nll_single": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_single_at": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      }
+    },
+    "123": {
+      "mse_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      },
+      "nll_single": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_single_at": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      }
+    },
+    "2026": {
+      "mse_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      },
+      "nll_single": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_single_at": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3000
+      },
+      "nll_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3000
+      }
+    }
+  },
+  "completed_figures": [
+    "42",
+    "123",
+    "2026"
+  ],
+  "failures": [],
+  "condition_devices": {
+    "42": {
+      "mse_ensemble_5": "cpu",
+      "nll_single": "cpu",
+      "nll_single_at": "cpu",
+      "nll_ensemble_5": "cpu"
+    },
+    "123": {
+      "mse_ensemble_5": "cpu",
+      "nll_single": "cpu",
+      "nll_single_at": "cpu",
+      "nll_ensemble_5": "cpu"
+    },
+    "2026": {
+      "mse_ensemble_5": "cpu",
+      "nll_single": "cpu",
+      "nll_single_at": "cpu",
+      "nll_ensemble_5": "cpu"
+    }
+  },
+  "selected_device": "cpu",
+  "attempts": [
+    {
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 scripts/run_toy.py --config configs/toy_default.yaml --output-dir outputs/toy_regression --device auto",
+      "started_utc": "2026-11-18T01:03:43.622553+00:00",
+      "git": {
+        "commit": "2644d09a7b819a04ae726b321afc33e52a7df3e2",
+        "dirty": true
+      },
+      "status": "completed",
+      "elapsed_seconds": 83.77952445799019
+    }
+  ],
+  "probe_seconds": {},
+  "finished_utc": "2026-11-18T01:05:07.431886+00:00"
+}

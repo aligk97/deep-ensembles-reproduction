@@ -1,0 +1,38 @@
+[
+  {
+    "ensemble_size": 1,
+    "repetitions": 3,
+    "accuracy_mean": 0.9809333333333333,
+    "accuracy_std": 0.0009073771725877507,
+    "classification_error_mean": 1.9066666666666667,
+    "classification_error_std": 0.0907377172587745,
+    "nll_mean": 0.0709452382345602,
+    "nll_std": 0.005396314442692366,
+    "brier_score_mean": 0.003040858194429496,
+    "brier_score_std": 0.00012227718237088162
+  },
+  {
+    "ensemble_size": 3,
+    "repetitions": 3,
+    "accuracy_mean": 0.9854333333333334,
+    "accuracy_std": 0.000971253485622246,
+    "classification_error_mean": 1.4566666666666668,
+    "classification_error_std": 0.09712534856222307,
+    "nll_mean": 0.04511185234663586,
+    "nll_std": 0.00204534319998739,
+    "brier_score_mean": 0.002224226250492335,
+    "brier_score_std": 5.439363952021674e-05
+  },
+  {
+    "ensemble_size": 5,
+    "repetitions": 3,
+    "accuracy_mean": 0.9862,
+    "accuracy_std": 0.0005567764362829907,
+    "classification_error_mean": 1.3800000000000001,
+    "classification_error_std": 0.05567764362830015,
+    "nll_mean": 0.0413384632663475,
+    "nll_std": 0.0008973478118138303,
+    "brier_score_mean": 0.0020351350285795775,
+    "brier_score_std": 2.931392484724827e-05
+  }
+]

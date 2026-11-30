@@ -1,0 +1,42 @@
+{
+  "train": {
+    "path": "/Users/mehmetatahankulekci/Desktop/2026-2027 ders notlar\u0131/deep learning/proje/deep-ensembles-reproduction/results/toy_regression/20261118_010343_f310f644/seed_2026/data/train.npz",
+    "local": "arms/v3_k_b5_e2500/seed_2026/data/train.npz",
+    "sha256": "cc497a95d7beec88f53ba8e92eef076ffd89ea0aab65faacc8ea20d941bcd481",
+    "shape": [
+      20,
+      1
+    ],
+    "dtype": "float32"
+  },
+  "test_in": {
+    "path": "/Users/mehmetatahankulekci/Desktop/2026-2027 ders notlar\u0131/deep learning/proje/deep-ensembles-reproduction/results/toy_regression/20261118_010343_f310f644/seed_2026/data/test_in.npz",
+    "local": "arms/v3_k_b5_e2500/seed_2026/data/test_in.npz",
+    "sha256": "747c173b1a70439b47148b9c023f317e8d353b1ed21ea6b61ed35b14d6c9bbbc",
+    "shape": [
+      2000,
+      1
+    ],
+    "dtype": "float32"
+  },
+  "test_ood": {
+    "path": "/Users/mehmetatahankulekci/Desktop/2026-2027 ders notlar\u0131/deep learning/proje/deep-ensembles-reproduction/results/toy_regression/20261118_010343_f310f644/seed_2026/data/test_ood.npz",
+    "local": "arms/v3_k_b5_e2500/seed_2026/data/test_ood.npz",
+    "sha256": "5144ecf49b8dea5dd4ba78ebd98b3f4845725c95bf1dde69128f0375cefb1378",
+    "shape": [
+      2000,
+      1
+    ],
+    "dtype": "float32"
+  },
+  "grid": {
+    "path": "/Users/mehmetatahankulekci/Desktop/2026-2027 ders notlar\u0131/deep learning/proje/deep-ensembles-reproduction/results/toy_regression/20261118_010343_f310f644/seed_2026/data/grid.npz",
+    "local": "arms/v3_k_b5_e2500/seed_2026/data/grid.npz",
+    "sha256": "a94d696b3a3b435b886b3f4f24e932da4a9510f719dbf99b6ce57865c441ffa0",
+    "shape": [
+      601,
+      1
+    ],
+    "dtype": "float32"
+  }
+}

@@ -1,0 +1,1784 @@
+{
+  "final_configuration": {
+    "ensemble": {
+      "run_id": "mnist_final_figure2a",
+      "method": "ensemble",
+      "architecture": "MNISTMLP-3x200-BN-ReLU",
+      "outer_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "ensemble_sizes": [
+        1,
+        3,
+        5
+      ],
+      "batch_size": 100,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "dropout_p": 0.0,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "deterministic": true,
+      "shuffle": true,
+      "preprocessing": "ToTensor",
+      "train_samples": 60000,
+      "test_samples": 10000,
+      "dataset": "torchvision MNIST official splits",
+      "subset": "entire splits",
+      "smoke": false,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "scheduler": null,
+      "perturbation": null,
+      "perturbation_epsilon": 0.0,
+      "clip_perturbed_inputs": [
+        0,
+        1
+      ],
+      "batchnorm_order": "Linear-BatchNorm-ReLU",
+      "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+      "environment": {
+        "python_version": "3.13.5",
+        "pytorch_version": "2.11.0",
+        "mps_available": true,
+        "cuda_available": false,
+        "cuda_runtime_version": null,
+        "gpu_model": "Apple M3 Pro",
+        "gpu_total_memory_bytes": null,
+        "selected_device": "mps"
+      }
+    },
+    "fgsm": {
+      "run_id": "mnist_final_figure2a",
+      "method": "fgsm",
+      "architecture": "MNISTMLP-3x200-BN-ReLU",
+      "outer_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "ensemble_sizes": [
+        1,
+        3,
+        5
+      ],
+      "batch_size": 100,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "dropout_p": 0.0,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "deterministic": true,
+      "shuffle": true,
+      "preprocessing": "ToTensor",
+      "train_samples": 60000,
+      "test_samples": 10000,
+      "dataset": "torchvision MNIST official splits",
+      "subset": "entire splits",
+      "smoke": false,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "scheduler": null,
+      "perturbation": "fgsm",
+      "perturbation_epsilon": 0.01,
+      "clip_perturbed_inputs": [
+        0,
+        1
+      ],
+      "batchnorm_order": "Linear-BatchNorm-ReLU",
+      "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+      "environment": {
+        "python_version": "3.13.5",
+        "pytorch_version": "2.11.0",
+        "mps_available": true,
+        "cuda_available": false,
+        "cuda_runtime_version": null,
+        "gpu_model": "Apple M3 Pro",
+        "gpu_total_memory_bytes": null,
+        "selected_device": "mps"
+      }
+    },
+    "random": {
+      "run_id": "mnist_final_figure2a",
+      "method": "random",
+      "architecture": "MNISTMLP-3x200-BN-ReLU",
+      "outer_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "ensemble_sizes": [
+        1,
+        3,
+        5
+      ],
+      "batch_size": 100,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "dropout_p": 0.0,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "deterministic": true,
+      "shuffle": true,
+      "preprocessing": "ToTensor",
+      "train_samples": 60000,
+      "test_samples": 10000,
+      "dataset": "torchvision MNIST official splits",
+      "subset": "entire splits",
+      "smoke": false,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "scheduler": null,
+      "perturbation": "random",
+      "perturbation_epsilon": 0.01,
+      "clip_perturbed_inputs": [
+        0,
+        1
+      ],
+      "batchnorm_order": "Linear-BatchNorm-ReLU",
+      "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+      "environment": {
+        "python_version": "3.13.5",
+        "pytorch_version": "2.11.0",
+        "mps_available": true,
+        "cuda_available": false,
+        "cuda_runtime_version": null,
+        "gpu_model": "Apple M3 Pro",
+        "gpu_total_memory_bytes": null,
+        "selected_device": "mps"
+      }
+    },
+    "mc_dropout": {
+      "run_id": "mnist_final_figure2a",
+      "method": "mc_dropout",
+      "architecture": "MNISTMLP-3x200-BN-ReLU",
+      "outer_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "ensemble_sizes": [
+        1,
+        3,
+        5
+      ],
+      "batch_size": 100,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "dropout_p": 0.1,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "deterministic": true,
+      "shuffle": true,
+      "preprocessing": "ToTensor",
+      "train_samples": 60000,
+      "test_samples": 10000,
+      "dataset": "torchvision MNIST official splits",
+      "subset": "entire splits",
+      "smoke": false,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "scheduler": null,
+      "perturbation": null,
+      "perturbation_epsilon": 0.0,
+      "clip_perturbed_inputs": [
+        0,
+        1
+      ],
+      "batchnorm_order": "Linear-BatchNorm-ReLU",
+      "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+      "environment": {
+        "python_version": "3.13.5",
+        "pytorch_version": "2.11.0",
+        "mps_available": true,
+        "cuda_available": false,
+        "cuda_runtime_version": null,
+        "gpu_model": "Apple M3 Pro",
+        "gpu_total_memory_bytes": null,
+        "selected_device": "mps"
+      }
+    }
+  },
+  "ood_configuration": {
+    "figure2a_training": {
+      "ensemble": {
+        "run_id": "mnist_final_figure2a",
+        "method": "ensemble",
+        "architecture": "MNISTMLP-3x200-BN-ReLU",
+        "outer_seeds": [
+          42,
+          123,
+          2026
+        ],
+        "ensemble_sizes": [
+          1,
+          3,
+          5
+        ],
+        "batch_size": 100,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "dropout_p": 0.0,
+        "optimizer": "Adam",
+        "loss": "CrossEntropyLoss",
+        "deterministic": true,
+        "shuffle": true,
+        "preprocessing": "ToTensor",
+        "train_samples": 60000,
+        "test_samples": 10000,
+        "dataset": "torchvision MNIST official splits",
+        "subset": "entire splits",
+        "smoke": false,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "adam_eps": 1e-08,
+        "scheduler": null,
+        "perturbation": null,
+        "perturbation_epsilon": 0.0,
+        "clip_perturbed_inputs": [
+          0,
+          1
+        ],
+        "batchnorm_order": "Linear-BatchNorm-ReLU",
+        "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+        "environment": {
+          "python_version": "3.13.5",
+          "pytorch_version": "2.11.0",
+          "mps_available": true,
+          "cuda_available": false,
+          "cuda_runtime_version": null,
+          "gpu_model": "Apple M3 Pro",
+          "gpu_total_memory_bytes": null,
+          "selected_device": "mps"
+        }
+      },
+      "fgsm": {
+        "run_id": "mnist_final_figure2a",
+        "method": "fgsm",
+        "architecture": "MNISTMLP-3x200-BN-ReLU",
+        "outer_seeds": [
+          42,
+          123,
+          2026
+        ],
+        "ensemble_sizes": [
+          1,
+          3,
+          5
+        ],
+        "batch_size": 100,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "dropout_p": 0.0,
+        "optimizer": "Adam",
+        "loss": "CrossEntropyLoss",
+        "deterministic": true,
+        "shuffle": true,
+        "preprocessing": "ToTensor",
+        "train_samples": 60000,
+        "test_samples": 10000,
+        "dataset": "torchvision MNIST official splits",
+        "subset": "entire splits",
+        "smoke": false,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "adam_eps": 1e-08,
+        "scheduler": null,
+        "perturbation": "fgsm",
+        "perturbation_epsilon": 0.01,
+        "clip_perturbed_inputs": [
+          0,
+          1
+        ],
+        "batchnorm_order": "Linear-BatchNorm-ReLU",
+        "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+        "environment": {
+          "python_version": "3.13.5",
+          "pytorch_version": "2.11.0",
+          "mps_available": true,
+          "cuda_available": false,
+          "cuda_runtime_version": null,
+          "gpu_model": "Apple M3 Pro",
+          "gpu_total_memory_bytes": null,
+          "selected_device": "mps"
+        }
+      },
+      "random": {
+        "run_id": "mnist_final_figure2a",
+        "method": "random",
+        "architecture": "MNISTMLP-3x200-BN-ReLU",
+        "outer_seeds": [
+          42,
+          123,
+          2026
+        ],
+        "ensemble_sizes": [
+          1,
+          3,
+          5
+        ],
+        "batch_size": 100,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "dropout_p": 0.0,
+        "optimizer": "Adam",
+        "loss": "CrossEntropyLoss",
+        "deterministic": true,
+        "shuffle": true,
+        "preprocessing": "ToTensor",
+        "train_samples": 60000,
+        "test_samples": 10000,
+        "dataset": "torchvision MNIST official splits",
+        "subset": "entire splits",
+        "smoke": false,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "adam_eps": 1e-08,
+        "scheduler": null,
+        "perturbation": "random",
+        "perturbation_epsilon": 0.01,
+        "clip_perturbed_inputs": [
+          0,
+          1
+        ],
+        "batchnorm_order": "Linear-BatchNorm-ReLU",
+        "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+        "environment": {
+          "python_version": "3.13.5",
+          "pytorch_version": "2.11.0",
+          "mps_available": true,
+          "cuda_available": false,
+          "cuda_runtime_version": null,
+          "gpu_model": "Apple M3 Pro",
+          "gpu_total_memory_bytes": null,
+          "selected_device": "mps"
+        }
+      },
+      "mc_dropout": {
+        "run_id": "mnist_final_figure2a",
+        "method": "mc_dropout",
+        "architecture": "MNISTMLP-3x200-BN-ReLU",
+        "outer_seeds": [
+          42,
+          123,
+          2026
+        ],
+        "ensemble_sizes": [
+          1,
+          3,
+          5
+        ],
+        "batch_size": 100,
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "dropout_p": 0.1,
+        "optimizer": "Adam",
+        "loss": "CrossEntropyLoss",
+        "deterministic": true,
+        "shuffle": true,
+        "preprocessing": "ToTensor",
+        "train_samples": 60000,
+        "test_samples": 10000,
+        "dataset": "torchvision MNIST official splits",
+        "subset": "entire splits",
+        "smoke": false,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "adam_eps": 1e-08,
+        "scheduler": null,
+        "perturbation": null,
+        "perturbation_epsilon": 0.0,
+        "clip_perturbed_inputs": [
+          0,
+          1
+        ],
+        "batchnorm_order": "Linear-BatchNorm-ReLU",
+        "train_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+        "environment": {
+          "python_version": "3.13.5",
+          "pytorch_version": "2.11.0",
+          "mps_available": true,
+          "cuda_available": false,
+          "cuda_runtime_version": null,
+          "gpu_model": "Apple M3 Pro",
+          "gpu_total_memory_bytes": null,
+          "selected_device": "mps"
+        }
+      }
+    },
+    "backend": {
+      "python_version": "3.13.5",
+      "pytorch_version": "2.11.0",
+      "mps_available": true,
+      "cuda_available": false,
+      "cuda_runtime_version": null,
+      "gpu_model": "Apple M3 Pro",
+      "gpu_total_memory_bytes": null,
+      "selected_device": "mps"
+    },
+    "batch_size": 100,
+    "prefixes": [
+      1,
+      3,
+      5
+    ],
+    "outer_seeds": [
+      42,
+      123,
+      2026
+    ],
+    "bins": [
+      0.0,
+      0.04797052277070929,
+      0.09594104554141858,
+      0.14391156831212787,
+      0.19188209108283716,
+      0.23985261385354645,
+      0.28782313662425574,
+      0.335793659394965,
+      0.3837641821656743,
+      0.4317347049363836,
+      0.4797052277070929,
+      0.5276757504778022,
+      0.5756462732485115,
+      0.6236167960192207,
+      0.67158731878993,
+      0.7195578415606394,
+      0.7675283643313486,
+      0.8154988871020579,
+      0.8634694098727672,
+      0.9114399326434766,
+      0.9594104554141858,
+      1.007380978184895,
+      1.0553515009556045,
+      1.1033220237263137,
+      1.151292546497023,
+      1.1992630692677322,
+      1.2472335920384414,
+      1.2952041148091509,
+      1.34317463757986,
+      1.3911451603505693,
+      1.4391156831212788,
+      1.487086205891988,
+      1.5350567286626973,
+      1.5830272514334065,
+      1.6309977742041157,
+      1.6789682969748252,
+      1.7269388197455344,
+      1.7749093425162437,
+      1.8228798652869531,
+      1.8708503880576624,
+      1.9188209108283716,
+      1.9667914335990808,
+      2.01476195636979,
+      2.0627324791404993,
+      2.110703001911209,
+      2.158673524681918,
+      2.2066440474526274,
+      2.2546145702233367,
+      2.302585092994046
+    ],
+    "sklearn": "1.7.1",
+    "mc_seed": "ID: outer seed + 2000000000; OOD: outer seed + 2001000000",
+    "notmnist": {
+      "url": "https://zenodo.org/records/8274268/files/notMNIST_small.zip",
+      "author": "Yaroslav Bulatov",
+      "mirror": "Zenodo 8274268",
+      "md5": "3de91fb69221d9c2d5c57387101ebc6c",
+      "sha256": "998f1fcc5790cb4d2f577c7a93a7c192346b0d38e2310aae607a5e4a1d8fd019",
+      "archive_bytes": 12649212,
+      "files_discovered": 18726,
+      "valid": 18724,
+      "skipped": [
+        {
+          "sample_id": "notMNIST_small/A/RGVtb2NyYXRpY2FCb2xkT2xkc3R5bGUgQm9sZC50dGY=.png",
+          "reason": "UnidentifiedImageError",
+          "detail": "cannot identify image file"
+        },
+        {
+          "sample_id": "notMNIST_small/F/Q3Jvc3NvdmVyIEJvbGRPYmxpcXVlLnR0Zg==.png",
+          "reason": "UnidentifiedImageError",
+          "detail": "cannot identify image file"
+        }
+      ],
+      "per_letter": {
+        "A": 1872,
+        "B": 1873,
+        "C": 1873,
+        "D": 1873,
+        "E": 1873,
+        "F": 1872,
+        "G": 1872,
+        "H": 1872,
+        "I": 1872,
+        "J": 1872
+      },
+      "sampling": "All successfully decoded 28x28 glyphs, sorted by archive path",
+      "preprocessing": "Pillow L, uint8 / 255, float32 [1,28,28], no inversion or normalization"
+    },
+    "mnist_test_sha256": "a0863a96c44e5666edbb30c4071ee79ca0514c621e6349c5967fc78e7305c891",
+    "mnist_count": 10000,
+    "polarity": {
+      "MNIST": {
+        "corner_mean": 0.0,
+        "center_mean": 0.4341091811656952
+      },
+      "NotMNIST": {
+        "corner_mean": 0.216554194688797,
+        "center_mean": 0.42190021276474
+      }
+    }
+  },
+  "oat": [
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-17726161cbe6b0444b55a311-e10/config.json",
+      "sha256": "50de17c355054cea0bbe5d6ee02fb314d1179494981b56f7d2d3d62cedc41338",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 0.0001,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "weight_decay",
+          "trajectory_values": [
+            0.0001
+          ],
+          "run_id": "oat-17726161cbe6b0444b55a311"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0001
+        },
+        "experiment_id": "oat-17726161cbe6b0444b55a311-e10",
+        "parameter_name": "weight_decay",
+        "parameter_value": 0.0001
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-1cd42c3de947eba6784c5992-e10/config.json",
+      "sha256": "4c2a55ee6d55fbb939ebf1e476290c2120a769fc79d4e387886507ffaf53951c",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "batch_size",
+          "trajectory_values": [
+            128
+          ],
+          "run_id": "oat-1cd42c3de947eba6784c5992"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 128,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-1cd42c3de947eba6784c5992-e10",
+        "parameter_name": "batch_size",
+        "parameter_value": 128
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-52477d1bda2fdea9cf0cb6f4-e10/config.json",
+      "sha256": "e8af4d7df8c69212a34f26d2944bfe6032d051f47a9aafd167d3158239a1e956",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.1,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "learning_rate",
+          "trajectory_values": [
+            0.1
+          ],
+          "run_id": "oat-52477d1bda2fdea9cf0cb6f4"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.1,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-52477d1bda2fdea9cf0cb6f4-e10",
+        "parameter_name": "learning_rate",
+        "parameter_value": 0.1
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-5dd69488ea70839ddab795bd-e10/config.json",
+      "sha256": "ab6f07636b77ef18405df063d7c243c8bb6ba0675fc76805fb84102751d3ab4f",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 30,
+          "milestones": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "trajectory_parameter": "epochs",
+          "trajectory_values": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "run_id": "oat-5dd69488ea70839ddab795bd"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-5dd69488ea70839ddab795bd-e10",
+        "parameter_name": "reference",
+        "parameter_value": "reference"
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-5dd69488ea70839ddab795bd-e20/config.json",
+      "sha256": "4cbea454968ff1c274e3ac89e08343f58965548782bb02ee92572776412d560d",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 30,
+          "milestones": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "trajectory_parameter": "epochs",
+          "trajectory_values": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "run_id": "oat-5dd69488ea70839ddab795bd"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 20,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-5dd69488ea70839ddab795bd-e20",
+        "parameter_name": "epochs",
+        "parameter_value": 20
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-5dd69488ea70839ddab795bd-e30/config.json",
+      "sha256": "0873d93fb74743aec6f321366ae83a4c821818c28949931ef60f13b23e6bbc2f",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 30,
+          "milestones": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "trajectory_parameter": "epochs",
+          "trajectory_values": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "run_id": "oat-5dd69488ea70839ddab795bd"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 30,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-5dd69488ea70839ddab795bd-e30",
+        "parameter_name": "epochs",
+        "parameter_value": 30
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-5dd69488ea70839ddab795bd-e5/config.json",
+      "sha256": "6817731def801e92a4d98543125a5a7369102cd13557c2d1d19bf9a237950022",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 30,
+          "milestones": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "trajectory_parameter": "epochs",
+          "trajectory_values": [
+            5,
+            10,
+            20,
+            30
+          ],
+          "run_id": "oat-5dd69488ea70839ddab795bd"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 5,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-5dd69488ea70839ddab795bd-e5",
+        "parameter_name": "epochs",
+        "parameter_value": 5
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-85eba0e2896336beb100c1a1-e10/config.json",
+      "sha256": "4aa84be7cf0e190c8aeb53f2a1153d11ab926c727d628a17a925100c8aa17e21",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.003,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "learning_rate",
+          "trajectory_values": [
+            0.003
+          ],
+          "run_id": "oat-85eba0e2896336beb100c1a1"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.003,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-85eba0e2896336beb100c1a1-e10",
+        "parameter_name": "learning_rate",
+        "parameter_value": 0.003
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-908a18b9a0890f6bdc19601a-e10/config.json",
+      "sha256": "704924e023b498e20b3cbf617089471d47a67ef23f6acd645dab7042e99e913d",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 64,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "batch_size",
+          "trajectory_values": [
+            64
+          ],
+          "run_id": "oat-908a18b9a0890f6bdc19601a"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 64,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-908a18b9a0890f6bdc19601a-e10",
+        "parameter_name": "batch_size",
+        "parameter_value": 64
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-b26bd665badaa40dceb6579f-e10/config.json",
+      "sha256": "354f9278386c366a69454a3c42a99feb81173582c300047d532297f78cede767",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "batch_size",
+          "trajectory_values": [
+            256
+          ],
+          "run_id": "oat-b26bd665badaa40dceb6579f"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-b26bd665badaa40dceb6579f-e10",
+        "parameter_name": "batch_size",
+        "parameter_value": 256
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-b51984117163e9683a306e38-e10/config.json",
+      "sha256": "69a001eae48b8d203f92f680b7aa2e9ea3a7878150a178d5ea8bd6b16a06d8d4",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.0003,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "learning_rate",
+          "trajectory_values": [
+            0.0003
+          ],
+          "run_id": "oat-b51984117163e9683a306e38"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.0003,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-b51984117163e9683a306e38-e10",
+        "parameter_name": "learning_rate",
+        "parameter_value": 0.0003
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-c0d72adac75664822723b492-e10/config.json",
+      "sha256": "dd2c43c8fc9e00c69bb7b7d0ead2d3ce103eda4d300f349cd4862e97d240fff2",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "weight_decay": 1e-05,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "weight_decay",
+          "trajectory_values": [
+            1e-05
+          ],
+          "run_id": "oat-c0d72adac75664822723b492"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.001,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 1e-05
+        },
+        "experiment_id": "oat-c0d72adac75664822723b492-e10",
+        "parameter_name": "weight_decay",
+        "parameter_value": 1e-05
+      }
+    },
+    {
+      "file": "results/mac_m3_pro/metrics/mnist/phase3_oat/678c8f4612b74a8f7b4f49ce/runs/oat-cd511c860546ed216ed2f21a-e10/config.json",
+      "sha256": "860d07259aad0733af711c51dd7677c16276e12d5d055b2e4b2e6f0b01401689",
+      "protocol": {
+        "trajectory": {
+          "schema": 1,
+          "method": "standard_deep_ensemble",
+          "dataset": "torchvision.datasets.MNIST(train=True)",
+          "dataset_sha256": "d18cfd466eb143ac1097fde604dba9eec4116885869d04cc648b510949f9e88c",
+          "validation_split_id": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+          "split_seed": 42,
+          "dataset_partition": "validation",
+          "train_samples": 54000,
+          "validation_samples": 6000,
+          "preprocessing": "ToTensor [0,1]",
+          "architecture": "784-(200 BN ReLU)x3-10",
+          "dropout_p": 0.0,
+          "loss": "CrossEntropyLoss",
+          "optimizer": "Adam",
+          "adam_defaults": {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": false
+          },
+          "scheduler": null,
+          "adversarial_training": false,
+          "gradient_clipping": null,
+          "shuffle": true,
+          "workers": 0,
+          "outer_seeds": [
+            42,
+            123,
+            2026
+          ],
+          "ensemble_sizes": [
+            1,
+            3,
+            5
+          ],
+          "member_seed_policy": "model_seed = 1000 * outer_seed + zero_based_member; shuffle_seed = model_seed + 10^12",
+          "deterministic": true,
+          "smoke": false,
+          "device": "mps",
+          "environment": {
+            "python_version": "3.13.5",
+            "pytorch_version": "2.11.0",
+            "mps_available": true,
+            "cuda_available": false,
+            "cuda_runtime_version": null,
+            "gpu_model": "Apple M3 Pro",
+            "gpu_total_memory_bytes": null,
+            "selected_device": "mps",
+            "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "recommended_working_set_bytes": 14302248960
+          },
+          "torchvision_version": "0.26.0",
+          "learning_rate": 0.01,
+          "batch_size": 100,
+          "weight_decay": 0.0,
+          "epochs": 10,
+          "milestones": [
+            10
+          ],
+          "trajectory_parameter": "learning_rate",
+          "trajectory_values": [
+            0.01
+          ],
+          "run_id": "oat-cd511c860546ed216ed2f21a"
+        },
+        "evaluated_config": {
+          "learning_rate": 0.01,
+          "batch_size": 100,
+          "epochs": 10,
+          "weight_decay": 0.0
+        },
+        "experiment_id": "oat-cd511c860546ed216ed2f21a-e10",
+        "parameter_name": "learning_rate",
+        "parameter_value": 0.01
+      }
+    }
+  ]
+}

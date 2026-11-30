@@ -1,0 +1,4 @@
+results/mac_m3_pro.zip filter=lfs diff=lfs merge=lfs -text
+results/zip.zip filter=lfs diff=lfs merge=lfs -text
+results/3parça/*.zip filter=lfs diff=lfs merge=lfs -text
+results/mac_m3_pro/mnist_final_figure2a.zip filter=lfs diff=lfs merge=lfs -text

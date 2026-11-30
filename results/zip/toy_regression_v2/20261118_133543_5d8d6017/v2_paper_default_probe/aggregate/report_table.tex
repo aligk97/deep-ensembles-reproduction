@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Toy regression test results (mean $\pm$ sample SD, $n=3$ outer seeds). NLL is a Gaussian proxy for MSE, Gaussian for both single models, and exact mixture for the NLL ensemble. Coverage uses the corresponding central 95\% interval.}
+\label{tab:toy-regression}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{NLL} & \multicolumn{2}{c}{Coverage (\%)} \\
+Method & In & OOD & In & OOD & In & OOD \\
+\midrule
+MSE ensemble (5) & $4.60 \pm 0.45$ & $53.10 \pm 4.37$ & $111.06 \pm 49.36$ & $560.05 \pm 577.39$ & $18.93 \pm 2.21$ & $4.02 \pm 3.02$ \\
+Single NLL & $5.65 \pm 1.26$ & $63.37 \pm 9.63$ & $24.82 \pm 37.43$ & $48.55 \pm 20.01$ & $81.17 \pm 16.51$ & $12.82 \pm 11.35$ \\
+Single NLL + AT & $4.80 \pm 0.99$ & $58.20 \pm 5.72$ & $40.99 \pm 65.00$ & $40.25 \pm 11.29$ & $79.15 \pm 20.03$ & $11.98 \pm 2.72$ \\
+NLL ensemble (5) & $5.86 \pm 1.34$ & $61.21 \pm 3.45$ & $3.15 \pm 0.21$ & $17.08 \pm 14.30$ & $98.00 \pm 2.51$ & $36.52 \pm 35.02$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

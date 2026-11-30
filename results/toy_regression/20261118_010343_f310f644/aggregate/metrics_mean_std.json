@@ -1,0 +1,1487 @@
+{
+  "outer_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "smoke": false,
+  "ddof": 1,
+  "metrics": [
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "n_test_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "n_test_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "n_grid",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 601,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "proxy_variance_floor",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 1e-06,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "rmse_noisy_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 5.216021144721372,
+      "sample_std": 0.5944015054027758
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "predictive_nll_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 2988.539205968,
+      "sample_std": 518.3154026312968
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_nll_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "proxy_floor_count_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_pred_variance_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.2432892519148807,
+      "sample_std": 0.33231542364493477
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_aleatoric_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_epistemic_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.2432892519148807,
+      "sample_std": 0.33231542364493477
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage50_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.022833333333333334,
+      "sample_std": 0.008808140174482542
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage50_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage80_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.04633333333333333,
+      "sample_std": 0.019763181255388347
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage80_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage90_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.057666666666666665,
+      "sample_std": 0.024931573021639317
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage90_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage95_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.06916666666666667,
+      "sample_std": 0.029683047911785162
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage95_in",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "rmse_noisy_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 62.192096283431866,
+      "sample_std": 4.424699287040657
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "predictive_nll_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 36649.140382808255,
+      "sample_std": 32858.573475937206
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_nll_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "proxy_floor_count_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_pred_variance_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 6.419710069089343,
+      "sample_std": 9.989900047968765
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_aleatoric_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_epistemic_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 6.419710069089343,
+      "sample_std": 9.989900047968765
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage50_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.0021666666666666666,
+      "sample_std": 0.0033291640592396964
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage50_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage80_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.003666666666666667,
+      "sample_std": 0.005923118547972287
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage80_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage90_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.0045,
+      "sample_std": 0.0073654599313281175
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage90_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "coverage95_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.0055,
+      "sample_std": 0.009096702699330127
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "moment_matched_coverage95_ood",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "rmse_clean_grid",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 36.67404618415656,
+      "sample_std": 2.4394671030160695
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_epistemic_train_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 0.22969059699617692,
+      "sample_std": 0.29985152490999784
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "rmse_clean_grid_train_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 4.251707776007896,
+      "sample_std": 0.8187719564085536
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_band_width_train_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 1.3870380782714677,
+      "sample_std": 0.7838153777412019
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_epistemic_outside_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 6.3872231677273295,
+      "sample_std": 9.892615039392
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "rmse_clean_grid_outside_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 63.28337885382707,
+      "sample_std": 4.185189620320521
+    },
+    {
+      "condition": "mse_ensemble_5",
+      "metric": "mean_band_width_outside_region",
+      "metric_type": "proxy_gaussian_nll",
+      "coverage_type": "proxy_gaussian",
+      "n": 3,
+      "mean": 8.617756469755154,
+      "sample_std": 9.192960582297603
+    },
+    {
+      "condition": "nll_single",
+      "metric": "n_test_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single",
+      "metric": "n_test_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single",
+      "metric": "n_grid",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 601,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single",
+      "metric": "proxy_variance_floor",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "rmse_noisy_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 6.207388242484533,
+      "sample_std": 0.8972356244541028
+    },
+    {
+      "condition": "nll_single",
+      "metric": "predictive_nll_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 45.006837645058944,
+      "sample_std": 70.6488652747499
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_nll_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "proxy_floor_count_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_pred_variance_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 12.158694872182174,
+      "sample_std": 4.183667427464014
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_aleatoric_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 12.158694872182174,
+      "sample_std": 4.183667427464014
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_epistemic_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage50_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.3501666666666667,
+      "sample_std": 0.01908751773629386
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage50_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage80_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.573,
+      "sample_std": 0.021982947936980607
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage80_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage90_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.6686666666666666,
+      "sample_std": 0.015510748961069989
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage90_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage95_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.7266666666666667,
+      "sample_std": 0.004193248541803063
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage95_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "rmse_noisy_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 69.46299366148122,
+      "sample_std": 6.730756581782285
+    },
+    {
+      "condition": "nll_single",
+      "metric": "predictive_nll_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 31793902.090616688,
+      "sample_std": 55068427.36017689
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_nll_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "proxy_floor_count_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_pred_variance_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 25.58547134767545,
+      "sample_std": 10.950188441179904
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_aleatoric_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 25.58547134767545,
+      "sample_std": 10.950188441179904
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_epistemic_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage50_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.003,
+      "sample_std": 0.0036055512754639895
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage50_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage80_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.015666666666666666,
+      "sample_std": 0.01575066136177568
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage80_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage90_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.026166666666666668,
+      "sample_std": 0.024871335575986534
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage90_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "coverage95_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.037333333333333336,
+      "sample_std": 0.035036885325801057
+    },
+    {
+      "condition": "nll_single",
+      "metric": "moment_matched_coverage95_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "rmse_clean_grid",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 40.913182217490736,
+      "sample_std": 3.8054286087405567
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_epistemic_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "rmse_clean_grid_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 5.3664551974881025,
+      "sample_std": 0.8865418296209232
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_band_width_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 19.267518120203196,
+      "sample_std": 2.929824496934822
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_epistemic_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single",
+      "metric": "rmse_clean_grid_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 70.51274409628232,
+      "sample_std": 6.504583682189762
+    },
+    {
+      "condition": "nll_single",
+      "metric": "mean_band_width_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 26.746591273173948,
+      "sample_std": 9.004634698505955
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "n_test_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "n_test_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "n_grid",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 601,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "proxy_variance_floor",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "rmse_noisy_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 6.202688123899569,
+      "sample_std": 1.195673322094033
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "predictive_nll_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 3.817323860686025,
+      "sample_std": 0.26549223685847423
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_nll_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "proxy_floor_count_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_pred_variance_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 13.88393685555458,
+      "sample_std": 3.0021333673600092
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_aleatoric_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 13.88393685555458,
+      "sample_std": 3.0021333673600092
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_epistemic_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage50_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.3855,
+      "sample_std": 0.013114877048604014
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage50_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage80_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.628,
+      "sample_std": 0.026556543449778994
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage80_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage90_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.7238333333333333,
+      "sample_std": 0.0146997732408814
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage90_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage95_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.7843333333333333,
+      "sample_std": 0.009504384952922176
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage95_in",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "rmse_noisy_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 69.84844677052277,
+      "sample_std": 7.647678131769171
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "predictive_nll_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 398.1321463724133,
+      "sample_std": 544.9256903736065
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_nll_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "proxy_floor_count_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_pred_variance_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 31.282477455874286,
+      "sample_std": 13.51516081687055
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_aleatoric_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 31.282477455874286,
+      "sample_std": 13.51516081687055
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_epistemic_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage50_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.002833333333333333,
+      "sample_std": 0.0033291640592396964
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage50_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage80_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.0155,
+      "sample_std": 0.014239030865898143
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage80_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage90_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.027833333333333335,
+      "sample_std": 0.024343034595820903
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage90_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "coverage95_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 0.03983333333333333,
+      "sample_std": 0.03345270293015698
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "moment_matched_coverage95_ood",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "rmse_clean_grid",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 41.12467049352017,
+      "sample_std": 4.361407987116472
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_epistemic_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "rmse_clean_grid_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 5.341941120549096,
+      "sample_std": 1.213473961259781
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_band_width_train_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 21.049813480813295,
+      "sample_std": 1.9974366770174672
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_epistemic_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "rmse_clean_grid_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 70.88266542667725,
+      "sample_std": 7.4239192214693475
+    },
+    {
+      "condition": "nll_single_at",
+      "metric": "mean_band_width_outside_region",
+      "metric_type": "gaussian_nll",
+      "coverage_type": "gaussian",
+      "n": 3,
+      "mean": 31.149866516106883,
+      "sample_std": 9.020861568657246
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "n_test_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "n_test_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 2000,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "n_grid",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 601,
+      "sample_std": 0.0
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "proxy_variance_floor",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "rmse_noisy_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 6.061245254262404,
+      "sample_std": 1.0590125696547688
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "predictive_nll_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 3.5707092845238173,
+      "sample_std": 0.3060449980195166
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_nll_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 3.619969114579948,
+      "sample_std": 0.2790689617165852
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "proxy_floor_count_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_pred_variance_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 9.975887917509272,
+      "sample_std": 3.4222994157204636
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_aleatoric_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 9.433567042897831,
+      "sample_std": 3.0764603015569616
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_epistemic_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.5423208746114416,
+      "sample_std": 0.39645837782177523
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage50_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.306,
+      "sample_std": 0.08118497397917918
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage50_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.3373333333333333,
+      "sample_std": 0.04079317753415801
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage80_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.5539999999999999,
+      "sample_std": 0.08044718764506313
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage80_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.577,
+      "sample_std": 0.05244282601080911
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage90_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.6766666666666666,
+      "sample_std": 0.05675899341367265
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage90_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.6775,
+      "sample_std": 0.04678942188144668
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage95_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.7625,
+      "sample_std": 0.045406497332430344
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage95_in",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.75,
+      "sample_std": 0.04107310555582574
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "rmse_noisy_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 68.90773043139558,
+      "sample_std": 8.444161048439614
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "predictive_nll_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 99.3802630186102,
+      "sample_std": 80.76787143047231
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_nll_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 113.3273303382379,
+      "sample_std": 95.8705867860345
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "proxy_floor_count_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 0,
+      "mean": null,
+      "sample_std": null
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_pred_variance_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 32.22885340021296,
+      "sample_std": 18.02090868473057
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_aleatoric_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 23.793099542328967,
+      "sample_std": 11.482846821149687
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_epistemic_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 8.435753857884,
+      "sample_std": 6.579902218055722
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage50_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.004833333333333334,
+      "sample_std": 0.008371578903249573
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage50_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.005,
+      "sample_std": 0.008660254037844387
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage80_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.0155,
+      "sample_std": 0.020316249653910046
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage80_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.0165,
+      "sample_std": 0.022017038856304
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage90_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.024333333333333332,
+      "sample_std": 0.0270755116910712
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage90_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.026166666666666664,
+      "sample_std": 0.03005966289453914
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "coverage95_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.034333333333333334,
+      "sample_std": 0.035285738384414365
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "moment_matched_coverage95_ood",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.036833333333333336,
+      "sample_std": 0.038891944324414195
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "rmse_clean_grid",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 40.5907630162972,
+      "sample_std": 4.799987747504328
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_epistemic_train_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 0.5545180312699057,
+      "sample_std": 0.4186774557062265
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "rmse_clean_grid_train_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 5.183223713233183,
+      "sample_std": 1.143010091366709
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_band_width_train_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 18.090868581715913,
+      "sample_std": 2.735972075191356
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_epistemic_outside_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 8.596301254326058,
+      "sample_std": 6.783083326784548
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "rmse_clean_grid_outside_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 69.97698819362827,
+      "sample_std": 8.200634288937902
+    },
+    {
+      "condition": "nll_ensemble_5",
+      "metric": "mean_band_width_outside_region",
+      "metric_type": "exact_gaussian_mixture_nll",
+      "coverage_type": "exact_mixture",
+      "n": 3,
+      "mean": 32.282730360759736,
+      "sample_std": 10.159931942096858
+    }
+  ]
+}

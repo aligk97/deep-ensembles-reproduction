@@ -1,0 +1,67 @@
+{
+  "completed_at_utc": "2026-11-24T11:34:13.756386+00:00",
+  "status": "passed",
+  "environment": {
+    "python_version": "3.13.5",
+    "pytorch_version": "2.11.0",
+    "mps_available": true,
+    "cuda_available": false,
+    "cuda_runtime_version": null,
+    "gpu_model": "Apple M3 Pro",
+    "gpu_total_memory_bytes": null,
+    "selected_device": "mps"
+  },
+  "config": {
+    "experiment_seed": 42,
+    "member_index": 0,
+    "model_seed": 42000,
+    "shuffle_seed": 1000000042000,
+    "batch_size": 100,
+    "dropout_p": 0.0
+  },
+  "dataset": {
+    "name": "MNIST",
+    "train_samples": 60000,
+    "test_samples": 10000
+  },
+  "trainable_parameters": 240610,
+  "batches": {
+    "train": {
+      "device": "mps:0",
+      "input_shape": [
+        100,
+        1,
+        28,
+        28
+      ],
+      "logits_shape": [
+        100,
+        10
+      ],
+      "probabilities_shape": [
+        100,
+        10
+      ],
+      "max_abs_softmax_sum_deviation": 2.384185791015625e-07
+    },
+    "test": {
+      "device": "mps:0",
+      "input_shape": [
+        100,
+        1,
+        28,
+        28
+      ],
+      "logits_shape": [
+        100,
+        10
+      ],
+      "probabilities_shape": [
+        100,
+        10
+      ],
+      "max_abs_softmax_sum_deviation": 2.384185791015625e-07
+    }
+  },
+  "gpu_peak_allocated_bytes": null
+}

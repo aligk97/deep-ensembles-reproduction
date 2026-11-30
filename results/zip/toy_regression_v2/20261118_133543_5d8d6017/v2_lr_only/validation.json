@@ -1,0 +1,19 @@
+{
+  "validated": true,
+  "smoke": false,
+  "config_hash": "33498c4c851d0440014ff79eff84a164520dbd9bdb74c4c8211b2bc7f8eaddab",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "conditions": [
+    "mse_ensemble_5",
+    "nll_single",
+    "nll_single_at",
+    "nll_ensemble_5"
+  ],
+  "trainings": 36,
+  "epochs_per_training": 3000,
+  "aggregate_ddof": 1
+}

@@ -9,9 +9,8 @@ from tempfile import TemporaryDirectory
 
 import torch
 
-from ..toy_regression.experiment_io import configure_torch
 from .data import make_loaders
-from .experiment_config import Config, set_seed
+from .experiment_config import DEVICE_CHOICES, Config, configure_device, set_seed
 from .model import MNISTMLP
 
 RESULT_PATH = Path(__file__).resolve().parents[2] / "results" / "metrics" / "mnist" / "phase1_sanity.json"
@@ -23,11 +22,15 @@ def print_environment(device: torch.device):
     print(f"CUDA available: {available}\nPyTorch CUDA runtime: {torch.version.cuda}")
     gpu = torch.cuda.get_device_name(0) if available else None
     memory = torch.cuda.get_device_properties(0).total_memory if available else None
+    if device.type == "mps":
+        gpu = torch.backends.mps.get_name() if hasattr(torch.backends.mps, "get_name") else "Apple GPU (MPS)"
+        print("MPS uses unified system memory.")
     print(f"GPU: {gpu or 'unavailable'}\nGPU memory: {f'{memory / 2**30:.2f} GiB' if memory else 'unavailable'}")
     print(f"Selected device: {device}")
     return {
         "python_version": platform.python_version(),
         "pytorch_version": str(torch.__version__),
+        "mps_available": torch.backends.mps.is_available(),
         "cuda_available": available,
         "cuda_runtime_version": torch.version.cuda,
         "gpu_model": gpu,
@@ -67,7 +70,7 @@ def check_batch(model, loader, device, split):
 
 
 def run(config: Config, result_path: Path = RESULT_PATH):
-    device = configure_torch(config.device, deterministic=True)
+    device = configure_device(config.device, deterministic=True)
     environment = print_environment(device)
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -122,7 +125,7 @@ def main():
     parser.add_argument("--experiment-seed", type=int, default=Config.experiment_seed)
     parser.add_argument("--member-index", type=int, default=Config.member_index)
     parser.add_argument("--dropout-p", type=float, default=Config.dropout_p)
-    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default=Config.device)
+    parser.add_argument("--device", choices=DEVICE_CHOICES, default=Config.device)
     parser.add_argument("--no-download", dest="download", action="store_false")
     config = Config(**vars(parser.parse_args()))
     try:

@@ -1,0 +1,23 @@
+{
+  "environment": {
+    "python_version": "3.13.5",
+    "pytorch_version": "2.11.0",
+    "mps_available": true,
+    "cuda_available": false,
+    "cuda_runtime_version": null,
+    "gpu_model": "Apple M3 Pro",
+    "gpu_total_memory_bytes": null,
+    "selected_device": "mps"
+  },
+  "training_epoch_seconds": 4343.255456075072,
+  "ood_inference_pass_seconds": 21.488756875973195,
+  "training_process": {
+    "seconds": 4359.998126833001,
+    "device": "mps"
+  },
+  "evaluation_process": {
+    "seconds": 36.583280084014405,
+    "device": "mps"
+  },
+  "classification_timing": "Cumulative prediction passes in classification_per_seed.csv; prefixes overlap."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "members": {
+    "0": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:46:33.330712+00:00",
+      "actual_final_epoch": 3000,
+      "attempted_epoch": 3000,
+      "optimizer_updates": 12000,
+      "samples_seen": 60000,
+      "attempted_optimizer_updates": 12000,
+      "checkpoint": "member_0.pt",
+      "finished_utc": "2026-11-18T20:46:37.424717+00:00",
+      "runtime_seconds": 4.094000999990385
+    }
+  },
+  "device": "cpu",
+  "learning_rate": 0.1
+}

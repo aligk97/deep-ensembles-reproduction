@@ -65,7 +65,7 @@ def test_checkpoint_resume_matches_uninterrupted_training(tmp_path, monkeypatch)
                           shuffle=train, generator=torch.Generator().manual_seed(config.seeds[1]))
 
     monkeypatch.setattr(baseline, "make_loader", synthetic_loader)
-    monkeypatch.setattr(baseline, "MNISTMLP", lambda: nn.Linear(10, 10))
+    monkeypatch.setattr(baseline, "MNISTMLP", lambda dropout_p=0.0: nn.Linear(10, 10))
     config = baseline.BaselineConfig(device="cpu", epochs=2, batch_size=5000, probe_batches=4, probe_window=2)
     uninterrupted = baseline.run(config, results=tmp_path / "complete")
     writer = baseline.write_csv

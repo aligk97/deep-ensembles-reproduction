@@ -1,0 +1,28 @@
+{
+  "validated": true,
+  "baseline_run_id": "20261118_010343_f310f644",
+  "baseline_files_sha256_verified": 198,
+  "baseline_and_v2_arrays_identical": true,
+  "completed_models_by_arm": {
+    "v2_lr_only": 36,
+    "v2_batch_only": 36,
+    "v2_paper_default_probe": 36
+  },
+  "completed_models": 108,
+  "planned_models": 108,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "optimizer_updates_completed_models": 648000,
+  "epochs_per_completed_training": 3000,
+  "failures": [],
+  "science_complete": true,
+  "aggregate_ddof": 1,
+  "comparison_rows": 48,
+  "paired_delta_rows": 1368,
+  "endpoint_rows": 96,
+  "variance_diagnostic_rows": 336,
+  "loss_stability_rows": 144
+}

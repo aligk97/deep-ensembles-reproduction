@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "members": {
+    "0": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:42.968020+00:00",
+      "actual_final_epoch": 500,
+      "attempted_epoch": 500,
+      "optimizer_updates": 500,
+      "samples_seen": 10000,
+      "attempted_optimizer_updates": 500,
+      "checkpoint": "member_0.pt",
+      "finished_utc": "2026-11-18T20:44:43.114459+00:00",
+      "runtime_seconds": 0.1464449999621138
+    },
+    "1": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:43.114774+00:00",
+      "actual_final_epoch": 500,
+      "attempted_epoch": 500,
+      "optimizer_updates": 500,
+      "samples_seen": 10000,
+      "attempted_optimizer_updates": 500,
+      "checkpoint": "member_1.pt",
+      "finished_utc": "2026-11-18T20:44:43.259530+00:00",
+      "runtime_seconds": 0.14476162497885525
+    },
+    "2": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:43.259785+00:00",
+      "actual_final_epoch": 500,
+      "attempted_epoch": 500,
+      "optimizer_updates": 500,
+      "samples_seen": 10000,
+      "attempted_optimizer_updates": 500,
+      "checkpoint": "member_2.pt",
+      "finished_utc": "2026-11-18T20:44:43.407453+00:00",
+      "runtime_seconds": 0.1476732089649886
+    },
+    "3": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:43.407701+00:00",
+      "actual_final_epoch": 500,
+      "attempted_epoch": 500,
+      "optimizer_updates": 500,
+      "samples_seen": 10000,
+      "attempted_optimizer_updates": 500,
+      "checkpoint": "member_3.pt",
+      "finished_utc": "2026-11-18T20:44:43.552797+00:00",
+      "runtime_seconds": 0.14510183403035626
+    },
+    "4": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:43.553108+00:00",
+      "actual_final_epoch": 500,
+      "attempted_epoch": 500,
+      "optimizer_updates": 500,
+      "samples_seen": 10000,
+      "attempted_optimizer_updates": 500,
+      "checkpoint": "member_4.pt",
+      "finished_utc": "2026-11-18T20:44:43.708824+00:00",
+      "runtime_seconds": 0.1557252909988165
+    }
+  },
+  "device": "cpu",
+  "learning_rate": 0.1
+}

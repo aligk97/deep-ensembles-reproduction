@@ -11,11 +11,11 @@ from time import perf_counter
 import torch
 from torch import nn
 
-from ..toy_regression.experiment_io import configure_torch, new_run_dir, write_csv, write_json
+from ..toy_regression.experiment_io import new_run_dir, write_csv, write_json
 from .check_architecture import print_environment
 from .classification_metrics import evaluate
 from .data import make_loader
-from .experiment_config import Config, set_seed
+from .experiment_config import DEVICE_CHOICES, Config, configure_device, accelerator_rng, restore_accelerator_rng, set_seed
 from .model import MNISTMLP
 
 
@@ -41,17 +41,18 @@ class BaselineConfig(Config):
 
 def init_model(config, device, rate):
     set_seed(config.seeds[0])
-    model = MNISTMLP().to(device)
+    model = MNISTMLP(config.dropout_p).to(device)
     return model, torch.optim.Adam(model.parameters(), lr=rate)
 
 
-def train_batches(model, optimizer, batches, device, criterion):
+def train_batches(model, optimizer, batches, device, criterion, *, batch_loss=None):
     model.train()
     for images, labels in batches:
         images = images.to(device, non_blocking=device.type == "cuda")
         labels = labels.to(device, non_blocking=device.type == "cuda")
         optimizer.zero_grad(set_to_none=True)
-        loss = criterion(model(images), labels)
+        loss = (criterion(model(images), labels) if batch_loss is None
+                else batch_loss(model, images, labels, criterion))
         value = loss.item()
         if not math.isfinite(value):
             raise FloatingPointError("Nonfinite training cross-entropy")
@@ -106,7 +107,7 @@ def plot_history(history, path):
 
 
 def run(config, *, resume=None, results=RESULTS):
-    device = configure_torch(config.device, deterministic=True)
+    device = configure_device(config.device, deterministic=True)
     env = print_environment(device)
     if device.type == "cpu":
         print("WARNING: full baseline training will run on CPU.", flush=True)
@@ -126,8 +127,6 @@ def run(config, *, resume=None, results=RESULTS):
         state = torch.load(resume, map_location="cpu", weights_only=True)
         if state["config"] != settings:
             raise ValueError("Checkpoint configuration differs from this run")
-        if (state["cuda_rng"] is None) != (device.type == "cpu"):
-            raise ValueError("Resume on the original device type to restore the recorded RNG state")
         directory = results / "metrics" / "mnist" / state["run_id"]
         rate, history, probe_seconds = state["learning_rate"], state["history"], state["probe_seconds"]
     run_id = directory.name
@@ -142,8 +141,7 @@ def run(config, *, resume=None, results=RESULTS):
         optimizer.load_state_dict(state["optimizer_state_dict"])
         train.generator.set_state(state["shuffle_rng"])
         torch.set_rng_state(state["torch_rng"])
-        if device.type == "cuda":
-            torch.cuda.set_rng_state(state["cuda_rng"], device)
+        restore_accelerator_rng(state, device)
         # An interruption can occur between the atomic checkpoint and its CSV export.
         write_csv(directory / "training_history.csv", history)
     for epoch in range(len(history) + 1, config.epochs + 1):
@@ -154,13 +152,15 @@ def run(config, *, resume=None, results=RESULTS):
             count += size
         if device.type == "cuda":
             torch.cuda.synchronize(device)
+        elif device.type == "mps":
+            torch.mps.synchronize()
         history.append(dict(epoch=epoch, train_loss=total / count, samples=count,
                             seconds=perf_counter() - start))
         state = dict(method="single_model", run_id=run_id, epoch=epoch, config=settings,
                      model_seed=config.seeds[0], shuffle_seed=config.seeds[1], learning_rate=rate,
                      model_state_dict=model.state_dict(), optimizer_state_dict=optimizer.state_dict(),
                      torch_rng=torch.get_rng_state(), shuffle_rng=train.generator.get_state(),
-                     cuda_rng=torch.cuda.get_rng_state(device) if device.type == "cuda" else None,
+                     **accelerator_rng(device),
                      history=history, probe_seconds=probe_seconds)
         temporary = checkpoint.with_suffix(".tmp")
         torch.save(state, temporary)
@@ -186,7 +186,7 @@ def run(config, *, resume=None, results=RESULTS):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device", choices=["cpu", "cuda", "auto"], default="cuda")
+    parser.add_argument("--device", choices=DEVICE_CHOICES, default=Config.device)
     parser.add_argument("--experiment-seed", type=int, default=BaselineConfig.experiment_seed)
     parser.add_argument("--epochs", type=int, default=BaselineConfig.epochs)
     parser.add_argument("--batch-size", type=int, default=BaselineConfig.batch_size)

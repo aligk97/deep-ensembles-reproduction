@@ -1,0 +1,62 @@
+[
+  {
+    "method": "Ensemble",
+    "experiment_seed": 2026,
+    "ensemble_size": 1,
+    "member_seeds": [
+      2026000
+    ],
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "batch_size": 100,
+    "training_time_seconds": 55.31818408399704,
+    "test_samples": 10000,
+    "correct": 9816,
+    "accuracy": 0.9816,
+    "classification_error": 1.84,
+    "nll": 0.07059070575365427,
+    "brier_score": 0.0029444916545950392
+  },
+  {
+    "method": "Ensemble",
+    "experiment_seed": 2026,
+    "ensemble_size": 3,
+    "member_seeds": [
+      2026000,
+      2026001,
+      2026002
+    ],
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "batch_size": 100,
+    "training_time_seconds": 165.1697983349968,
+    "test_samples": 10000,
+    "correct": 9865,
+    "accuracy": 0.9865,
+    "classification_error": 1.35,
+    "nll": 0.04432504148752132,
+    "brier_score": 0.002170170178885684
+  },
+  {
+    "method": "Ensemble",
+    "experiment_seed": 2026,
+    "ensemble_size": 5,
+    "member_seeds": [
+      2026000,
+      2026001,
+      2026002,
+      2026003,
+      2026004
+    ],
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "batch_size": 100,
+    "training_time_seconds": 274.81609804199616,
+    "test_samples": 10000,
+    "correct": 9856,
+    "accuracy": 0.9856,
+    "classification_error": 1.44,
+    "nll": 0.041772965399270556,
+    "brier_score": 0.0020436936895162332
+  }
+]

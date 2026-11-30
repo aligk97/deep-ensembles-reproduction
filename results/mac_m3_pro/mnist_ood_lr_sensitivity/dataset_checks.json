@@ -1,0 +1,42 @@
+{
+  "notmnist": {
+    "url": "https://zenodo.org/records/8274268/files/notMNIST_small.zip",
+    "author": "Yaroslav Bulatov",
+    "mirror": "Zenodo 8274268",
+    "md5": "3de91fb69221d9c2d5c57387101ebc6c",
+    "sha256": "998f1fcc5790cb4d2f577c7a93a7c192346b0d38e2310aae607a5e4a1d8fd019",
+    "archive_bytes": 12649212,
+    "files_discovered": 18726,
+    "valid": 18724,
+    "skipped": [
+      {
+        "sample_id": "notMNIST_small/A/RGVtb2NyYXRpY2FCb2xkT2xkc3R5bGUgQm9sZC50dGY=.png",
+        "reason": "UnidentifiedImageError",
+        "detail": "cannot identify image file"
+      },
+      {
+        "sample_id": "notMNIST_small/F/Q3Jvc3NvdmVyIEJvbGRPYmxpcXVlLnR0Zg==.png",
+        "reason": "UnidentifiedImageError",
+        "detail": "cannot identify image file"
+      }
+    ],
+    "per_letter": {
+      "A": 1872,
+      "B": 1873,
+      "C": 1873,
+      "D": 1873,
+      "E": 1873,
+      "F": 1872,
+      "G": 1872,
+      "H": 1872,
+      "I": 1872,
+      "J": 1872
+    },
+    "sampling": "All successfully decoded 28x28 glyphs, sorted by archive path",
+    "preprocessing": "Pillow L, uint8 / 255, float32 [1,28,28], no inversion or normalization"
+  },
+  "mnist_sha256": "a0863a96c44e5666edbb30c4071ee79ca0514c621e6349c5967fc78e7305c891",
+  "mnist_manifest_verified": true,
+  "notmnist_manifest_verified": true,
+  "classification_metrics_verified": true
+}

@@ -1,0 +1,5 @@
+# General defaults from DE2017 section 3.1. Effective full batch for 20 examples.
+preset: toy_default.yaml
+experiment: toy_regression_paper_general_default_probe
+learning_rate: 0.1
+batch_size: 20

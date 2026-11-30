@@ -1,0 +1,40 @@
+{
+  "git_head": "6e4ce8e5b5fee7df61245933e20c5c10d19fb309",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "scipy": "1.16.1",
+    "matplotlib": "3.10.5",
+    "scikit-learn": "1.7.1",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "Pillow": "11.3.0"
+  },
+  "source_sha256": {
+    "src/mnist/__init__.py": "232b52a444341b1ea6558da7071ac5382003ff23ca2b731bfc947154b6280651",
+    "src/mnist/check_architecture.py": "f37df611a1c68a946836cd5119afff9eb0d45b3599b93ca0cc1fb3b6f5d4620e",
+    "src/mnist/classification_metrics.py": "d7059f7d16f11b019e7b8e0f825bd8a96b60a3d281a58a0bd392b94e3e8a3262",
+    "src/mnist/data.py": "1e920454e4d27c21f38589664154b6ab6317f722aa635b1150dcb822f7c90907",
+    "src/mnist/ensemble.py": "d94bb8f94297d132cd70b05c94beff58a299160633ec3935948175e1cf5188c4",
+    "src/mnist/experiment_config.py": "52b69d026d719216819ac2203fd6595e5e1c5dd3c897439f52865adfb3d867d9",
+    "src/mnist/figure2a_report.py": "000afd1b0685a6db95e553e09ca5441cdd0606086673f296390a6710d84a094e",
+    "src/mnist/figure3a_report.py": "2dfe871e8dbc4ac76ec22a95d04f1ee07082e5c9a8c2e88136dd20b2c4a37cd4",
+    "src/mnist/lr_density.py": "0c045201af64ff0d8d8c6661f95074d7f5014ca0f8b36320c9f7c3b62116e326",
+    "src/mnist/model.py": "dfaf38691442a92311e1716dab3a4cef7d60d88562a1f52256060410c153af73",
+    "src/mnist/notmnist.py": "9ad6ba1c8acb2edb73dc5329b247ec62d7accf45db80b1d0f32da44122df53ef",
+    "src/mnist/oat_protocol.py": "b506c7c7d95e5124bc5082985dd8ada112cbfa25a2acb312cda13ad00c1e3d60",
+    "src/mnist/oat_report.py": "0520133acdf36f5a00d504ba2693ef23a5f46451de69219c2bb831281e7c146b",
+    "src/mnist/ood_lr_audit.py": "1f603508ed75e3c6224c55057a8fe509f023fcb9789a38416b28692da3dd4ebd",
+    "src/mnist/ood_lr_report.py": "7161ca9dcadace166516a4a48c2c89da83d88c823965cfa78a932b55c891cabe",
+    "src/mnist/ood_lr_summary.py": "86a05465c5eb4076dae0a965b386a65b76ee5f1d343361f9f1a6f2ec3a50e024",
+    "src/mnist/run_ensemble.py": "3096a089b61c66b3cbc2546c78d9577c6f1cf6783d772347f83d45ac3ffe8c8d",
+    "src/mnist/run_figure2a.py": "16afe6115b1d7f696de2d109193592dcd4ea57ba9f7a1bb5f6a5fb6b340174af",
+    "src/mnist/run_figure3a.py": "96aba385864ed78e9aab500f537c4e0dd3782423a815dbf61c14cd797fd2c4c7",
+    "src/mnist/run_oat.py": "0391acd41d3279dc8731b091768d09b01618fbe207a6059b28b05badcc47f3a3",
+    "src/mnist/run_ood_lr.py": "2c15f2c3ba76cdf891d287ad8923e753bb77d50ecfd83fe2453e857b86e8c88e",
+    "src/mnist/select_epochs.py": "5c1a563bba50ac1624d955091dc7a01a0f9644f25f18f52b7930f7b13154ec10",
+    "src/mnist/train_baseline.py": "32a45f5ca1d0f817d173a7c9782b39a1c4e9712554e9292f4f5920192104dec5",
+    "src/toy_regression/experiment_io.py": "fea92d3d5acf5b4771042f4e2a404921d3c4b2af935a485c983285eb99d525a3",
+    "src/toy_regression/train_v1_v2_models.py": "b0f13d1375ad3bca2f84080f126e9bb2d9f71eb686d333d6d3fb9c8ac6d8738b"
+  }
+}

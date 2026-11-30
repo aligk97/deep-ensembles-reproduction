@@ -1,0 +1,10 @@
+{
+  "smoke": true,
+  "arms_verified": 14,
+  "models_verified": 168,
+  "epochs_per_model": 1,
+  "seeds": [
+    42
+  ],
+  "excluded_from_scientific_aggregation": true
+}

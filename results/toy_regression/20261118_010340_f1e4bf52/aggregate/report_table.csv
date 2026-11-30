@@ -1,0 +1,5 @@
+condition,n_outer_seeds,rmse_noisy_in,rmse_noisy_ood,predictive_nll_in,predictive_nll_ood,coverage95_in,coverage95_ood
+mse_ensemble_5,1,21.56,132.64,343.21,7372.20,7.50,0.00
+nll_single,1,21.80,133.27,149.28,5229.08,25.00,0.00
+nll_single_at,1,21.80,133.27,149.26,5226.68,25.00,0.00
+nll_ensemble_5,1,21.61,132.77,112.28,3182.84,27.50,0.00

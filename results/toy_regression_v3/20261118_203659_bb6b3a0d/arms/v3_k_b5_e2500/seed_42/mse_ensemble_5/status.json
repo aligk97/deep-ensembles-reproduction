@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "members": {
+    "0": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:43.810931+00:00",
+      "actual_final_epoch": 2500,
+      "attempted_epoch": 2500,
+      "optimizer_updates": 10000,
+      "samples_seen": 50000,
+      "attempted_optimizer_updates": 10000,
+      "checkpoint": "member_0.pt",
+      "finished_utc": "2026-11-18T20:44:45.396109+00:00",
+      "runtime_seconds": 1.5851815000060014
+    },
+    "1": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:45.396389+00:00",
+      "actual_final_epoch": 2500,
+      "attempted_epoch": 2500,
+      "optimizer_updates": 10000,
+      "samples_seen": 50000,
+      "attempted_optimizer_updates": 10000,
+      "checkpoint": "member_1.pt",
+      "finished_utc": "2026-11-18T20:44:46.972036+00:00",
+      "runtime_seconds": 1.5756488339975476
+    },
+    "2": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:46.972294+00:00",
+      "actual_final_epoch": 2500,
+      "attempted_epoch": 2500,
+      "optimizer_updates": 10000,
+      "samples_seen": 50000,
+      "attempted_optimizer_updates": 10000,
+      "checkpoint": "member_2.pt",
+      "finished_utc": "2026-11-18T20:44:48.575332+00:00",
+      "runtime_seconds": 1.603039582958445
+    },
+    "3": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:48.575605+00:00",
+      "actual_final_epoch": 2500,
+      "attempted_epoch": 2500,
+      "optimizer_updates": 10000,
+      "samples_seen": 50000,
+      "attempted_optimizer_updates": 10000,
+      "checkpoint": "member_3.pt",
+      "finished_utc": "2026-11-18T20:44:50.145479+00:00",
+      "runtime_seconds": 1.5698772500036284
+    },
+    "4": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:44:50.145908+00:00",
+      "actual_final_epoch": 2500,
+      "attempted_epoch": 2500,
+      "optimizer_updates": 10000,
+      "samples_seen": 50000,
+      "attempted_optimizer_updates": 10000,
+      "checkpoint": "member_4.pt",
+      "finished_utc": "2026-11-18T20:44:51.734481+00:00",
+      "runtime_seconds": 1.5885747079737484
+    }
+  },
+  "device": "cpu",
+  "learning_rate": 0.1
+}

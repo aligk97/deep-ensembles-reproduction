@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "members": {
+    "0": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:36:51.187071+00:00",
+      "actual_final_epoch": 1,
+      "attempted_epoch": 1,
+      "optimizer_updates": 4,
+      "samples_seen": 20,
+      "attempted_optimizer_updates": 4,
+      "checkpoint": "member_0.pt",
+      "finished_utc": "2026-11-18T20:36:51.191865+00:00",
+      "runtime_seconds": 0.0047980829840525985
+    },
+    "1": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:36:51.192097+00:00",
+      "actual_final_epoch": 1,
+      "attempted_epoch": 1,
+      "optimizer_updates": 4,
+      "samples_seen": 20,
+      "attempted_optimizer_updates": 4,
+      "checkpoint": "member_1.pt",
+      "finished_utc": "2026-11-18T20:36:51.196338+00:00",
+      "runtime_seconds": 0.00424437498440966
+    },
+    "2": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:36:51.196611+00:00",
+      "actual_final_epoch": 1,
+      "attempted_epoch": 1,
+      "optimizer_updates": 4,
+      "samples_seen": 20,
+      "attempted_optimizer_updates": 4,
+      "checkpoint": "member_2.pt",
+      "finished_utc": "2026-11-18T20:36:51.201510+00:00",
+      "runtime_seconds": 0.0049026659689843655
+    },
+    "3": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:36:51.201756+00:00",
+      "actual_final_epoch": 1,
+      "attempted_epoch": 1,
+      "optimizer_updates": 4,
+      "samples_seen": 20,
+      "attempted_optimizer_updates": 4,
+      "checkpoint": "member_3.pt",
+      "finished_utc": "2026-11-18T20:36:51.206271+00:00",
+      "runtime_seconds": 0.004517790977843106
+    },
+    "4": {
+      "status": "completed",
+      "started_utc": "2026-11-18T20:36:51.206471+00:00",
+      "actual_final_epoch": 1,
+      "attempted_epoch": 1,
+      "optimizer_updates": 4,
+      "samples_seen": 20,
+      "attempted_optimizer_updates": 4,
+      "checkpoint": "member_4.pt",
+      "finished_utc": "2026-11-18T20:36:51.210830+00:00",
+      "runtime_seconds": 0.0043622920056805015
+    }
+  },
+  "device": "cpu",
+  "learning_rate": 0.1
+}

@@ -1,0 +1,40 @@
+R1:
+  repository: dougbrion/pytorch-deep-ensembles
+  commit: 283e4915b58586c2ee16ee5291544bb5f6b0480c
+  file: development.ipynb
+  url: https://github.com/dougbrion/pytorch-deep-ensembles/blob/283e4915b58586c2ee16ee5291544bb5f6b0480c/development.ipynb
+  locations: "cells 2–3, 6–9, 12"
+  confirmed: "N=20, Uniform(-4,4), hidden 100, B1, Gaussian LR 0.1, MSE LR 0.01, single E300, ensemble E500"
+  deviation: "Side-dependent noise std 3/9, doubled Gaussian constant, detached clean AT branch, clipping before final backprop"
+  adopted: "B, C, N"
+  trust: "Pinned source read, third-party"
+R2:
+  repository: marcovirgolin/Uncertainty-Estimation-in-Deep-Nets
+  commit: 30e34492d269df0bcae9b86ea52072b737c06fbb
+  file: ensemble.py
+  url: https://github.com/marcovirgolin/Uncertainty-Estimation-in-Deep-Nets/blob/30e34492d269df0bcae9b86ea52072b737c06fbb/ensemble.py
+  locations: "lines 36–44, 52–61, 75–82, 91–100"
+  confirmed: "N=20, Uniform(-4,4), Gaussian noise std 3, Adam LR 0.1, B5, E500, five models"
+  deviation: "Separate 100-unit mean and variance branches and clean test labels; custom loss omits the Gaussian constant"
+  adopted: A
+  trust: "Pinned source read, third-party"
+R3:
+  repository: mpritzkoleit/deep-ensembles
+  commit: e2036decf66d78224dc1238545237a70ae1f9179
+  file: Deep Ensembles.ipynb
+  url: https://github.com/mpritzkoleit/deep-ensembles/blob/e2036decf66d78224dc1238545237a70ae1f9179/Deep%20Ensembles.ipynb
+  locations: "cells 17, 21, 23–24, 26, 37–38, 45–46, 50"
+  confirmed: "Cubic N=20, noise std 3, 100 hidden units, LR 0.1, whole batch, base E200, Gaussian single E600, 5-member ensemble with WD 4e-5"
+  deviation: "Unequal schedules by model family, doubled summed objective without constant, examples with ±1σ"
+  adopted: "D, F, G; L is a V2-A decay control"
+  trust: "Pinned source read, third-party"
+R4:
+  repository: Kyushik/Predictive-Uncertainty-Estimation-using-Deep-Ensemble
+  commit: 3d6caaedfee83f7d97ead01d820af5e4ef113e4b
+  file: Ensemble_Regression_ToyData_Torch.ipynb
+  url: https://github.com/Kyushik/Predictive-Uncertainty-Estimation-using-Deep-Ensemble/blob/3d6caaedfee83f7d97ead01d820af5e4ef113e4b/Ensemble_Regression_ToyData_Torch.ipynb
+  locations: "cells 2, 4, 7–9"
+  confirmed: "Sine regression, LR 0.001, B256, 10000 iterations, noise std 0.1/0.5"
+  deviation: "Different signal, noise, architecture and update budget"
+  adopted: "Context only"
+  trust: "Pinned source read, third-party"

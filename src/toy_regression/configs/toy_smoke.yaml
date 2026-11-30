@@ -1,0 +1,9 @@
+preset: toy_default.yaml
+smoke: true
+outer_seeds: [42]
+max_epochs: 3
+checkpoint_interval: 2
+progress_interval: 1
+n_test_in: 40
+n_test_ood: 40
+device: cpu

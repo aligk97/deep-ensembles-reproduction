@@ -3,6 +3,8 @@
 import argparse
 from dataclasses import dataclass
 from hashlib import sha256
+from pathlib import Path
+from shutil import copyfile
 from time import perf_counter
 
 from filelock import FileLock
@@ -10,11 +12,11 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Subset
 
-from ..toy_regression.experiment_io import configure_torch, write_csv, write_json
+from ..toy_regression.experiment_io import write_csv, write_json
 from .check_architecture import print_environment
 from .data import make_loader
 from .ensemble import plot_summary, predict_log_probs, prefix_scores, summarize
-from .experiment_config import Config
+from .experiment_config import DEVICE_CHOICES, Config, configure_device, accelerator_rng, restore_accelerator_rng
 from .model import MNISTMLP
 from .train_baseline import RESULTS, init_model, train_batches
 
@@ -50,7 +52,7 @@ def get_dataset(config, device, train, size):
 
 def member_config(settings, seed, index, data_root=Config.data_root):
     return Config(data_root=data_root, batch_size=settings["batch_size"], experiment_seed=seed,
-                  member_index=index, download=False, device="cuda")
+                  member_index=index, download=False)
 
 
 def identity(settings, config):
@@ -76,14 +78,31 @@ def load_member(path, expected, *, complete):
     return state
 
 
-def fit_member(settings, config, dataset, device, path, history_path, environment):
+def snapshot(path, epoch):
+    return path.with_name(f"{path.stem}_epoch_{epoch}{path.suffix}")
+
+
+def save_snapshot(path, epoch):
+    destination = snapshot(path, epoch)
+    temporary = destination.with_suffix(".tmp")
+    copyfile(path, temporary)
+    temporary.replace(destination)
+
+
+def fit_member(settings, config, dataset, device, path, history_path, environment, *,
+               target_epoch=None, milestones=(), batch_loss=None):
     expected = identity(settings, config)
     model, optimizer = init_model(config, device, settings["learning_rate"])
+    target_epoch = settings["epochs"] if target_epoch is None else target_epoch
+    if not 1 <= target_epoch <= settings["epochs"]:
+        raise ValueError("Invalid target epoch")
+    for group in optimizer.param_groups:
+        group["weight_decay"] = settings.get("weight_decay", group["weight_decay"])
     digest = sha256()
     for p in model.parameters():
         digest.update(p.detach().cpu().contiguous().numpy().tobytes())
     initial_hash = digest.hexdigest()
-    loader = DataLoader(dataset, batch_size=config.batch_size, shuffle=True,
+    loader = DataLoader(dataset, batch_size=config.batch_size, shuffle=True, num_workers=settings.get("workers", 0),
                         generator=torch.Generator().manual_seed(config.seeds[1]), pin_memory=device.type == "cuda")
     history = []
     if path.exists():
@@ -94,22 +113,25 @@ def fit_member(settings, config, dataset, device, path, history_path, environmen
         optimizer.load_state_dict(state["optimizer_state_dict"])
         history = state["history"]
         write_csv(history_path, history)
-        if len(history) == settings["epochs"]:
+        # Repair an interruption between committing the latest state and its milestone copy.
+        if len(history) in milestones and not snapshot(path, len(history)).exists():
+            save_snapshot(path, len(history))
+        if len(history) >= target_epoch:
             print(f"Skip completed: {path.parent.name}/{path.name}", flush=True)
             return
         loader.generator.set_state(state["shuffle_rng"])
         torch.set_rng_state(state["torch_rng"])
-        if device.type == "cuda":
-            torch.cuda.set_rng_state(state["cuda_rng"], device)
+        restore_accelerator_rng(state, device)
         del state
     criterion = nn.CrossEntropyLoss()
-    for epoch in range(len(history) + 1, settings["epochs"] + 1):
+    for epoch in range(len(history) + 1, target_epoch + 1):
         if device.type == "cuda":
             torch.cuda.synchronize(device)
             torch.cuda.reset_peak_memory_stats(device)
         start = perf_counter()
         total, seen = 0.0, 0
-        for loss, count in train_batches(model, optimizer, loader, device, criterion):
+        options = {} if batch_loss is None else dict(batch_loss=batch_loss)
+        for loss, count in train_batches(model, optimizer, loader, device, criterion, **options):
             total += loss * count
             seen += count
         if seen != expected["train_samples"]:
@@ -118,15 +140,19 @@ def fit_member(settings, config, dataset, device, path, history_path, environmen
         if device.type == "cuda":
             torch.cuda.synchronize(device)
             peak = torch.cuda.max_memory_allocated(device)
+        elif device.type == "mps":
+            torch.mps.synchronize()
         history.append(dict(epoch=epoch, train_loss=total / seen, samples=seen,
                             seconds=perf_counter() - start, peak_allocated_bytes=peak))
         temporary = path.with_suffix(".tmp")
         torch.save(dict(config=expected, environment=environment, epoch=epoch, history=history,
                         initial_weights_sha256=initial_hash, model_state_dict=model.state_dict(),
                         optimizer_state_dict=optimizer.state_dict(), torch_rng=torch.get_rng_state(),
-                        cuda_rng=torch.cuda.get_rng_state(device) if device.type == "cuda" else None,
+                        **accelerator_rng(device),
                         shuffle_rng=loader.generator.get_state()), temporary)
         temporary.replace(path)
+        if epoch in milestones:
+            save_snapshot(path, epoch)
         write_csv(history_path, history)
         print(f"Seed {config.experiment_seed}, member {config.member_index + 1}, "
               f"epoch {epoch}/{settings['epochs']}, train CE {total/seen:.5f}", flush=True)
@@ -142,17 +168,20 @@ def read_predictions(settings, configs, paths, loader, device, records, root):
                             model_seed=config.seeds[0], shuffle_seed=config.seeds[1],
                             initial_weights_sha256=state["initial_weights_sha256"],
                             training_time_seconds=sum(r["seconds"] for r in history),
-                            peak_allocated_bytes=max((r["peak_allocated_bytes"] or 0) for r in history),
+                            peak_allocated_bytes=max((r["peak_allocated_bytes"] for r in history
+                                                      if r["peak_allocated_bytes"] is not None), default=None),
                             training_gpu=state["environment"]["gpu_model"],
                             checkpoint=path.relative_to(root).as_posix()))
         del state
         yield predict_log_probs(model, loader, device)
 
 
-def run(experiment, evaluate_only, results=RESULTS):
+def run(experiment, evaluate_only, results=RESULTS, *, device_name="auto"):
     settings = experiment.settings()
-    device = configure_torch("cuda", deterministic=True)
+    device = configure_device(device_name, deterministic=True)
     environment = print_environment(device)
+    if device.type == "cpu" and not experiment.smoke and not evaluate_only:
+        print("WARNING: full ensemble training will run on CPU.", flush=True)
     metrics = results / "metrics" / "mnist" / experiment.run_id
     figures = results / "figures" / "mnist" / experiment.run_id
     raw = results / "raw" / "mnist" / experiment.run_id
@@ -163,7 +192,7 @@ def run(experiment, evaluate_only, results=RESULTS):
         base = member_config(settings, experiment.seeds[0], 0)
         train = None if evaluate_only else get_dataset(base, device, True, settings["train_samples"])
         test = get_dataset(base, device, False, settings["test_samples"])
-        test_loader = DataLoader(test, shuffle=False, batch_size=experiment.batch_size, pin_memory=True)
+        test_loader = DataLoader(test, shuffle=False, batch_size=experiment.batch_size, pin_memory=device.type == "cuda")
         rows, members = [], []
         for seed in experiment.seeds:
             configs = [member_config(settings, seed, i) for i in range(max(experiment.sizes))]
@@ -198,7 +227,8 @@ def run(experiment, evaluate_only, results=RESULTS):
         plot_summary(summary, figures, experiment.smoke)
         write_json(metrics / "experiment.json", dict(config=settings, evaluation_environment=environment,
                    members=members, total_training_seconds=sum(r["training_time_seconds"] for r in members),
-                   max_training_peak_allocated_bytes=max(r["peak_allocated_bytes"] for r in members),
+                   max_training_peak_allocated_bytes=max((r["peak_allocated_bytes"] for r in members
+                                                          if r["peak_allocated_bytes"] is not None), default=None),
                    averaging="arithmetic mean of member softmax probabilities",
                    standard_deviation="sample standard deviation over independent outer seeds (ddof=1)"))
         print(f"Saved results: {metrics}", flush=True)
@@ -210,11 +240,13 @@ def main():
     mode.add_argument("--full", action="store_true", help="Use all MNIST images, 10 epochs per member")
     mode.add_argument("--smoke", action="store_true", help="Use 200 training / 100 test images, one epoch")
     parser.add_argument("--evaluate-only", action="store_true", help="Only score saved, completed members")
+    parser.add_argument("--device", choices=DEVICE_CHOICES, default=Config.device)
+    parser.add_argument("--results-dir", type=Path, default=RESULTS, help="Root for metrics, figures and checkpoints")
     args = parser.parse_args()
     try:
-        run(Experiment(smoke=args.smoke), args.evaluate_only)
+        run(Experiment(smoke=args.smoke), args.evaluate_only, args.results_dir.resolve(), device_name=args.device)
     except torch.cuda.OutOfMemoryError as exc:
-        raise SystemExit("CUDA ran out of memory. Free GPU memory and repeat to resume.") from exc
+        raise SystemExit("Device ran out of memory. Free memory and repeat to resume.") from exc
 
 
 if __name__ == "__main__":

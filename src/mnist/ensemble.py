@@ -11,11 +11,17 @@ METRICS = ("accuracy", "classification_error", "nll", "brier_score")
 
 
 @torch.inference_mode()
-def predict_log_probs(model, loader, device):
+def predict_log_probs(model, loader, device, *, mc_dropout=False):
     model.eval()
+    if mc_dropout:
+        for layer in model.modules():
+            if isinstance(layer, torch.nn.Dropout):
+                layer.train()
     predictions, targets = [], []
     for images, labels in loader:
         logits = model(images.to(device, non_blocking=loader.pin_memory))
+        if logits.device.type == "mps":
+            logits = logits.cpu()  # Compute log probabilities at the original float64 precision.
         predictions.append(logits.double().log_softmax(dim=1).cpu())
         targets.append(labels)
     return torch.cat(predictions), torch.cat(targets)
@@ -71,7 +77,7 @@ def plot_summary(summary, directory, smoke):
         sizes = [row["ensemble_size"] for row in summary]
         ax.errorbar(sizes, [r[metric + "_mean"] for r in summary],
                     yerr=[r[metric + "_std"] for r in summary], marker="o", capsize=4)
-        title = "CUDA smoke test" if smoke else "MNIST standard deep ensemble"
+        title = "MNIST smoke test" if smoke else "MNIST standard deep ensemble"
         ax.set(xlabel="Number of members (M)", ylabel=label, xticks=sizes,
                title=f"{title}\nMean ± sample SD across outer seeds")
         ax.grid(axis="y", alpha=0.25)

@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "sha256": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+  "train": 54000,
+  "validation": 6000
+}

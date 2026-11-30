@@ -11,17 +11,16 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, Subset
 
-from ..toy_regression.experiment_io import configure_torch, new_run_dir, write_csv, write_json
+from ..toy_regression.experiment_io import new_run_dir, write_csv, write_json
 from .check_architecture import print_environment
 from .classification_metrics import evaluate
 from .data import make_loader
-from .experiment_config import Config
+from .experiment_config import DEVICE_CHOICES, Config, configure_device, accelerator_rng
 from .train_baseline import RESULTS, init_model, train_batches
 
 
 @dataclass(frozen=True)
 class EpochConfig(Config):
-    device: str = "cuda"
     download: bool = False
     split_seed: int = 42
     learning_rate: float = 0.001
@@ -66,7 +65,7 @@ def save_figures(history, directory, selected):
 
 
 def run(config, results=RESULTS):
-    device = configure_torch(config.device, deterministic=True)
+    device = configure_device(config.device, deterministic=True)
     environment = print_environment(device)
     train, validation, train_ids, val_ids = training_partition(config, device)
     directory = new_run_dir(results / "metrics" / "mnist", "epoch_s42")
@@ -106,7 +105,7 @@ def run(config, results=RESULTS):
             torch.save(dict(run_id=run_id, config=settings, epoch=epoch, metrics=row,
                             model_state_dict=model.state_dict(), optimizer_state_dict=optimizer.state_dict(),
                             shuffle_rng=train.generator.get_state(), torch_rng=torch.get_rng_state(),
-                            cuda_rng=torch.cuda.get_rng_state(device) if device.type == "cuda" else None,
+                            **accelerator_rng(device),
                             history=history), temporary)
             temporary.replace(path)
             candidates.append({**row, "checkpoint": path.relative_to(results.parent).as_posix()})
@@ -132,4 +131,5 @@ def run(config, results=RESULTS):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, default=Config.data_root)
+    parser.add_argument("--device", choices=DEVICE_CHOICES, default=Config.device)
     run(EpochConfig(**vars(parser.parse_args())))

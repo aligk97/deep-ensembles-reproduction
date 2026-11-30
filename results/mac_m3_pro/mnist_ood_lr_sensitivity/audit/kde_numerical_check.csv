@@ -1,0 +1,25 @@
+dataset,M,setting,relative_to_peak_max_error
+MNIST,1,reflected Scott,9.494166230125388e-05
+MNIST,1,reflected Silverman,8.507529782147101e-05
+MNIST,1,reflected Scott x0.5,0.00035085192434407085
+MNIST,1,reflected Scott x2,2.5167145276283805e-05
+MNIST,3,reflected Scott,6.736029179687255e-05
+MNIST,3,reflected Silverman,6.0301026998969986e-05
+MNIST,3,reflected Scott x0.5,0.0002534127362341346
+MNIST,3,reflected Scott x2,1.7645129109253858e-05
+MNIST,5,reflected Scott,6.709390442269378e-05
+MNIST,5,reflected Silverman,6.008014798940775e-05
+MNIST,5,reflected Scott x0.5,0.00025243964534762774
+MNIST,5,reflected Scott x2,1.7647587902125713e-05
+NotMNIST,1,reflected Scott,3.38703475601932e-05
+NotMNIST,1,reflected Silverman,3.030393384656479e-05
+NotMNIST,1,reflected Scott x0.5,0.00012700306987003672
+NotMNIST,1,reflected Scott x2,8.816318889961736e-06
+NotMNIST,3,reflected Scott,2.3754015682935805e-05
+NotMNIST,3,reflected Silverman,2.120252977346403e-05
+NotMNIST,3,reflected Scott x0.5,8.627186596997134e-05
+NotMNIST,3,reflected Scott x2,5.757920304659303e-06
+NotMNIST,5,reflected Scott,1.3778495667552368e-05
+NotMNIST,5,reflected Silverman,1.1945574791900547e-05
+NotMNIST,5,reflected Scott x0.5,7.238302728339242e-05
+NotMNIST,5,reflected Scott x2,3.883869531707324e-06

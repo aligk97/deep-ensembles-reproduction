@@ -1,0 +1,2 @@
+epoch,total_loss,clean_loss,adversarial_loss,learning_rate,duration_seconds,finite,global_optimizer_step,samples_seen,finite_last_batch_gradients
+1,681.7068481445312,681.7068481445312,,0.1,0.00043045799247920513,True,1,20,True

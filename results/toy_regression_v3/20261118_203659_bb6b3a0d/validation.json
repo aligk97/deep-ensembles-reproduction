@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "smoke": false,
+  "models_completed": 504,
+  "models_expected": 504,
+  "arms_completed": 14,
+  "optimizer_steps_completed_models": 4172400,
+  "historical_files_sha256": {
+    "v1": 198,
+    "v2": 616
+  },
+  "mixed_lr_gaussian_conditions_identical": 9,
+  "failed_conditions": [],
+  "seed_rows": 216,
+  "paired_rows": 23424,
+  "ddof": 1,
+  "analysis_seconds": 152.52357591601321
+}

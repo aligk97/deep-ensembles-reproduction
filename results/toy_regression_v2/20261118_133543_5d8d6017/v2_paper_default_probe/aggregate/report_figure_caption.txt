@@ -1,0 +1,1 @@
+Yeniden üretilen Figure 1. Mavi çizgi y=x³, kırmızı noktalar 20 gürültülü eğitim gözlemi, koyu gri çizgi tahmin ortalaması, açık gri bant ortalama ±3 tahmin standart sapmasıdır. MSE paneli üye ayrışmasını, NLL ensemble paneli karışımın momentlerini kullanır. Her satırda ortak y ekseni kullanılmıştır.

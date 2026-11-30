@@ -1,0 +1,8 @@
+{
+  "checkpoints_verified": 48,
+  "inference_seconds": 47.07667391904397,
+  "evaluation_and_tables_seconds": 53.61698312500084,
+  "device": "mps",
+  "n_id": 10000,
+  "n_ood": 18724
+}

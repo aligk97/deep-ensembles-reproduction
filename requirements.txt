@@ -7,3 +7,4 @@ matplotlib
 pandas
 PyYAML
 pytest
+scikit-learn

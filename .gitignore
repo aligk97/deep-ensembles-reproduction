@@ -44,3 +44,7 @@ checkpoints/
 
 # Temporary files
 *.tmp
+
+# Reproducible per-image OOD arrays and consolidated export
+**/mnist_notmnist_figure3a/scores/*.npz
+mnist_notmnist_figure3a.zip

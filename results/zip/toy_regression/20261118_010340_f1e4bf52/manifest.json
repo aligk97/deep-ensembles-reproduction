@@ -1,0 +1,66 @@
+{
+  "run_id": "20261118_010340_f1e4bf52",
+  "timestamp_utc": "2026-11-18T01:03:40.174467+00:00",
+  "git": {
+    "commit": "2644d09a7b819a04ae726b321afc33e52a7df3e2",
+    "dirty": true
+  },
+  "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 scripts/run_toy.py --config configs/toy_smoke.yaml --smoke --device cpu",
+  "config_hash": "f1e4bf52a7727e88483d5dfefc06c9e04c95ae3012f571ce24bcbba18580014a",
+  "smoke": true,
+  "outer_seeds": [
+    42
+  ],
+  "status": "completed",
+  "completed": {
+    "42": {
+      "mse_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3
+      },
+      "nll_single": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3
+      },
+      "nll_single_at": {
+        "device": "cpu",
+        "members": 1,
+        "epochs": 3
+      },
+      "nll_ensemble_5": {
+        "device": "cpu",
+        "members": 5,
+        "epochs": 3
+      }
+    }
+  },
+  "completed_figures": [
+    "42"
+  ],
+  "failures": [],
+  "condition_devices": {
+    "42": {
+      "mse_ensemble_5": "cpu",
+      "nll_single": "cpu",
+      "nll_single_at": "cpu",
+      "nll_ensemble_5": "cpu"
+    }
+  },
+  "selected_device": "cpu",
+  "attempts": [
+    {
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 scripts/run_toy.py --config configs/toy_smoke.yaml --smoke --device cpu",
+      "started_utc": "2026-11-18T01:03:40.247841+00:00",
+      "git": {
+        "commit": "2644d09a7b819a04ae726b321afc33e52a7df3e2",
+        "dirty": true
+      },
+      "status": "completed",
+      "elapsed_seconds": 2.2263124589808285
+    }
+  ],
+  "probe_seconds": {},
+  "finished_utc": "2026-11-18T01:03:42.504262+00:00"
+}

@@ -1,0 +1,908 @@
+{
+  "run_id": "20261118_133543_5d8d6017",
+  "baseline_run_id": "20261118_010343_f310f644",
+  "baseline_path": "/Users/mehmetatahankulekci/Desktop/2026-2027 ders notlar\u0131/deep learning/proje/deep-ensembles-reproduction/outputs/toy_regression/20261118_010343_f310f644",
+  "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 scripts/run_toy_v2.py --baseline-run outputs/toy_regression/20261118_010343_f310f644 --config-dir configs --output-root outputs/toy_regression_v2 --device auto --run-all-arms",
+  "timestamp_utc": "2026-11-18T13:35:43.917843+00:00",
+  "configuration_hash": "5d8d6017b302d3d9d08b9f2a223867646bb2e866c9844219eef60dc19f66c22a",
+  "smoke": false,
+  "outer_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "status": "completed",
+  "device_requested": "auto",
+  "selected_device": "cpu",
+  "git": {
+    "commit": "2644d09a7b819a04ae726b321afc33e52a7df3e2",
+    "dirty": true
+  },
+  "planned_models": 108,
+  "early_stopping": false,
+  "arms": {
+    "v2_lr_only": {
+      "status": "completed",
+      "config_hash": "33498c4c851d0440014ff79eff84a164520dbd9bdb74c4c8211b2bc7f8eaddab",
+      "effective_batch_size": 5,
+      "optimizer_steps_per_epoch": 4,
+      "planned_epochs": 3000,
+      "results": {
+        "42": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "123": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "2026": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        }
+      },
+      "device": "cpu",
+      "elapsed_seconds": 86.0775687089772
+    },
+    "v2_batch_only": {
+      "status": "completed",
+      "config_hash": "0aa4550d28e343f8d96ace6f86403de84fbaac13f2ad7aab2b8e92820889f5ef",
+      "effective_batch_size": 20,
+      "optimizer_steps_per_epoch": 1,
+      "planned_epochs": 3000,
+      "results": {
+        "42": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "123": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "2026": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        }
+      },
+      "device": "cpu",
+      "elapsed_seconds": 37.75695166597143
+    },
+    "v2_paper_default_probe": {
+      "status": "completed",
+      "config_hash": "38856f94eacc670a1d0799c722e1a451c82d63fc470dc791bdaa19f1268778f1",
+      "effective_batch_size": 20,
+      "optimizer_steps_per_epoch": 1,
+      "planned_epochs": 3000,
+      "results": {
+        "42": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "123": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        },
+        "2026": {
+          "mse_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_single_at": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          },
+          "nll_ensemble_5": {
+            "status": "completed",
+            "device": "cpu",
+            "members": {
+              "0": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "1": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "2": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "3": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              },
+              "4": {
+                "status": "completed",
+                "actual_final_epoch": 3000,
+                "attempted_epoch": 3000
+              }
+            },
+            "actual_final_epoch": 3000,
+            "failures": []
+          }
+        }
+      },
+      "device": "cpu",
+      "elapsed_seconds": 38.73933237500023
+    }
+  },
+  "events": [],
+  "probe_seconds": {},
+  "finished_utc": "2026-11-18T13:38:26.980076+00:00",
+  "elapsed_seconds": 163.0086325419834
+}

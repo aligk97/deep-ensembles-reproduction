@@ -1,0 +1,92 @@
+## atahan...origin/atahan
+ M .gitignore
+ M docs/contributions.md
+ M requirements.txt
+ M results/README.md
+ M src/mnist/check_architecture.py
+ M src/mnist/classification_metrics.py
+ M src/mnist/ensemble.py
+ M src/mnist/experiment_config.py
+ M src/mnist/run_ensemble.py
+ M src/mnist/select_epochs.py
+ M src/mnist/tests/test_baseline.py
+ M src/mnist/train_baseline.py
+?? docs/mnist_oat.md
+?? docs/toy_v3_external_sources.md
+?? notebooks/01_toy_regression.ipynb
+?? "results/3par\303\247a/"
+?? results/figures/toy_v1_figure1_seed_comparison.pdf
+?? results/figures/toy_v1_vs_v2_figure1_seed_123.pdf
+?? results/figures/toy_v1_vs_v2_figure1_seed_2026.pdf
+?? results/figures/toy_v1_vs_v2_figure1_seed_42.pdf
+?? results/figures/toy_v1_vs_v2_metrics.pdf
+?? results/figures/toy_v3_coverage_vs_width.pdf
+?? results/figures/toy_v3_figure1_seed_123_zoom.pdf
+?? results/figures/toy_v3_figure1_seed_2026_zoom.pdf
+?? results/figures/toy_v3_figure1_seed_42_zoom.pdf
+?? results/mac_m3_pro.zip
+?? results/mac_m3_pro/
+?? results/metrics/toy_v1_metrics_by_seed.csv
+?? results/metrics/toy_v1_metrics_mean_std.csv
+?? results/metrics/toy_v1_report_figure_caption.txt
+?? results/metrics/toy_v1_report_table.csv
+?? results/metrics/toy_v1_report_table.tex
+?? results/metrics/toy_v1_v2_comparison_mean_std.csv
+?? results/metrics/toy_v1_v2_paired_deltas.csv
+?? results/metrics/toy_v1_v2_report_table.tex
+?? results/metrics/toy_v3_report_table.tex
+?? results/metrics/toy_v3_v1_v2_v3_summary.csv
+?? results/toy_regression/
+?? results/toy_regression_v2/
+?? results/toy_regression_v3/
+?? results/toy_v1_report_assets.md
+?? results/zip.zip
+?? results/zip/
+?? src/mnist/figure2a_report.py
+?? src/mnist/figure3a_report.py
+?? src/mnist/notmnist.py
+?? src/mnist/oat_protocol.py
+?? src/mnist/oat_report.py
+?? src/mnist/run_figure2a.py
+?? src/mnist/run_figure3a.py
+?? src/mnist/run_oat.py
+?? src/mnist/tests/test_figure2a.py
+?? src/mnist/tests/test_figure3a.py
+?? src/mnist/tests/test_oat.py
+?? src/toy_regression/aggregate.py
+?? src/toy_regression/cli.py
+?? src/toy_regression/configs/toy_default.yaml
+?? src/toy_regression/configs/toy_paper_default_probe.yaml
+?? src/toy_regression/configs/toy_smoke.yaml
+?? src/toy_regression/configs/toy_v2_batch_only.yaml
+?? src/toy_regression/configs/toy_v2_lr_only.yaml
+?? src/toy_regression/configs/toy_v2_paper_default_probe.yaml
+?? src/toy_regression/configs/toy_v3_sources.yaml
+?? src/toy_regression/data.py
+?? src/toy_regression/evaluate.py
+?? src/toy_regression/findings.py
+?? src/toy_regression/losses.py
+?? src/toy_regression/models.py
+?? src/toy_regression/plotting.py
+?? src/toy_regression/predict.py
+?? src/toy_regression/scripts/
+?? src/toy_regression/tests/conftest.py
+?? src/toy_regression/tests/test_adversarial.py
+?? src/toy_regression/tests/test_data.py
+?? src/toy_regression/tests/test_ensembles.py
+?? src/toy_regression/tests/test_models_losses.py
+?? src/toy_regression/tests/test_smoke.py
+?? src/toy_regression/tests/test_v2_ablation.py
+?? src/toy_regression/tests/test_v3.py
+?? src/toy_regression/train.py
+?? src/toy_regression/utils.py
+?? src/toy_regression/v2_baseline.py
+?? src/toy_regression/v2_compare.py
+?? src/toy_regression/v2_report.py
+?? src/toy_regression/v2_run.py
+?? src/toy_regression/v3_analysis.py
+?? src/toy_regression/v3_figures.py
+?? src/toy_regression/v3_metrics.py
+?? src/toy_regression/v3_report.py
+?? src/toy_regression/v3_run.py
+?? src/toy_regression/verify.py

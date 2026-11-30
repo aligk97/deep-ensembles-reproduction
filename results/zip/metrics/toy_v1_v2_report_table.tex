@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering
+\caption{Toy regression reference and ablations. Mean $\pm$ sample SD over the available outer seeds. MSE uses a Gaussian proxy, single NLL models use Gaussian intervals, and the ensemble uses exact mixture likelihood and quantiles. In/OOD denote the fixed in-domain and out-of-domain tests.}
+\label{tab:toy-v2-ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Condition & Arm & $n$ & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{NLL} & \multicolumn{2}{c}{Coverage (\%)} \\
+ & & & In & OOD & In & OOD & In & OOD \\
+\midrule
+MSE ensemble (5) & V1 & 3 & $5.22 \pm 0.59$ & $62.19 \pm 4.42$ & $2988.54 \pm 518.32$ & $36649.14 \pm 32858.57$ & $6.92 \pm 2.97$ & $0.55 \pm 0.91$ \\
+MSE ensemble (5) & V2-A & 3 & $4.42 \pm 0.77$ & $49.36 \pm 3.02$ & $1378.72 \pm 2067.66$ & $394.00 \pm 414.72$ & $18.25 \pm 8.88$ & $24.38 \pm 16.63$ \\
+MSE ensemble (5) & V2-B & 3 & $5.61 \pm 0.69$ & $68.20 \pm 8.12$ & $892.53 \pm 542.81$ & $1965.10 \pm 1544.60$ & $12.22 \pm 1.08$ & $0.13 \pm 0.23$ \\
+MSE ensemble (5) & V2-C & 3 & $4.60 \pm 0.45$ & $53.10 \pm 4.37$ & $111.06 \pm 49.36$ & $560.05 \pm 577.39$ & $18.93 \pm 2.21$ & $4.02 \pm 3.02$ \\
+Single NLL & V1 & 3 & $6.21 \pm 0.90$ & $69.46 \pm 6.73$ & $45.01 \pm 70.65$ & $31793902.09 \pm 55068427.36$ & $72.67 \pm 0.42$ & $3.73 \pm 3.50$ \\
+Single NLL & V2-A & 3 & $7.02 \pm 3.85$ & $59.17 \pm 20.23$ & $37.90 \pm 59.16$ & $31.60 \pm 14.26$ & $67.72 \pm 16.86$ & $22.73 \pm 5.94$ \\
+Single NLL & V2-B & 3 & $10.41 \pm 0.63$ & $91.71 \pm 3.61$ & $4.85 \pm 0.44$ & $125.95 \pm 15.58$ & $67.33 \pm 9.57$ & $0.00 \pm 0.00$ \\
+Single NLL & V2-C & 3 & $5.65 \pm 1.26$ & $63.37 \pm 9.63$ & $24.82 \pm 37.43$ & $48.55 \pm 20.01$ & $81.17 \pm 16.51$ & $12.82 \pm 11.35$ \\
+Single NLL + AT & V1 & 3 & $6.20 \pm 1.20$ & $69.85 \pm 7.65$ & $3.82 \pm 0.27$ & $398.13 \pm 544.93$ & $78.43 \pm 0.95$ & $3.98 \pm 3.35$ \\
+Single NLL + AT & V2-A & 3 & $4.78 \pm 0.93$ & $52.31 \pm 3.54$ & $11.83 \pm 13.53$ & $24.72 \pm 9.30$ & $74.00 \pm 13.41$ & $21.43 \pm 6.38$ \\
+Single NLL + AT & V2-B & 3 & $10.52 \pm 0.68$ & $92.24 \pm 3.55$ & $4.79 \pm 0.48$ & $121.81 \pm 17.12$ & $68.48 \pm 9.42$ & $0.00 \pm 0.00$ \\
+Single NLL + AT & V2-C & 3 & $4.80 \pm 0.99$ & $58.20 \pm 5.72$ & $40.99 \pm 65.00$ & $40.25 \pm 11.29$ & $79.15 \pm 20.03$ & $11.98 \pm 2.72$ \\
+NLL ensemble (5) & V1 & 3 & $6.06 \pm 1.06$ & $68.91 \pm 8.44$ & $3.57 \pm 0.31$ & $99.38 \pm 80.77$ & $76.25 \pm 4.54$ & $3.43 \pm 3.53$ \\
+NLL ensemble (5) & V2-A & 3 & $5.40 \pm 0.53$ & $50.92 \pm 6.40$ & $3.13 \pm 0.08$ & $9.64 \pm 4.03$ & $95.80 \pm 1.12$ & $51.88 \pm 22.94$ \\
+NLL ensemble (5) & V2-B & 3 & $10.29 \pm 0.95$ & $91.37 \pm 6.48$ & $4.52 \pm 0.44$ & $98.49 \pm 29.08$ & $70.80 \pm 8.28$ & $0.02 \pm 0.03$ \\
+NLL ensemble (5) & V2-C & 3 & $5.86 \pm 1.34$ & $61.21 \pm 3.45$ & $3.15 \pm 0.21$ & $17.08 \pm 14.30$ & $98.00 \pm 2.51$ & $36.52 \pm 35.02$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

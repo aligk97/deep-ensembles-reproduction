@@ -12,6 +12,8 @@ Three local runs and three actual Google Colab Tesla T4 experiment deliveries ar
 
 All values below are mean ± sample SD over seeds 42,123,2026 (ddof=1).
 
+Classification accuracy alone is insufficient to assess model reliability, making predictive uncertainty and out-of-distribution detection complementary evaluation criteria.
+
 | Method (M=5) | MNIST accuracy (%) | NLL | Brier (1/K) | OOD AUROC |
 |---|---:|---:|---:|---:|
 | Ensemble | 98.54 ± 0.11 | 0.0558 ± 0.0022 | 0.00247 ± 0.00006 | 0.9653 ± 0.0038 |
@@ -111,4 +113,4 @@ Names, IDs and individual contributions are deliberately not inferred from a com
 - [Defense Q&A](docs/DEFENSE_QUESTIONS_AND_ANSWERS.md), [study guide](docs/PROJECT_STUDY_GUIDE_TR.md), [equations](docs/KEY_EQUATIONS.md)
 - [Audit](docs/REPOSITORY_AUDIT.md), [validation report](docs/FINAL_VALIDATION_REPORT.md), [publication instructions](docs/PUBLISHING.md)
 
-Run `python -B scripts/validate_delivery.py` for saved-result aggregation, numeric provenance, links, notebook structure and source integrity checks. It never trains models or runs checkpoint inference. The report uses the existing public repository URL https://github.com/aligk97/deep-ensembles-reproduction; final delivery content still requires reviewed publication by the students.
+ Run `python -B scripts/validate_delivery.py` for saved-result aggregation, numeric provenance, links, notebook structure and source integrity checks. It never trains models or runs checkpoint inference. The report uses the existing public repository URL https://github.com/aligk97/deep-ensembles-reproduction; final delivery content still requires reviewed publication by the students. 

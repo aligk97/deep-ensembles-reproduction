@@ -1,6 +1,8 @@
 """Record the user's real visual review after author/ID personalization."""
 from pathlib import Path
 import argparse
+import re
+import zipfile
 import hashlib
 import json
 from pypdf import PdfReader
@@ -15,11 +17,12 @@ def main():
     if not args.confirm_reviewed:
         parser.error("First inspect every updated report page and presentation slide, then explicitly confirm. This script does not perform visual review.")
     report=ROOT/"report/report.pdf"
-    pptx=ROOT/"presentation/Deep_Ensembles_Reproduction.pptx"
-    pdf=ROOT/"presentation/Deep_Ensembles_Reproduction.pdf"
+    pptx=ROOT/"presentation/Deep_Ensembles_Two_Members_EN.pptx"
+    with zipfile.ZipFile(pptx) as archive:
+        count=sum(bool(re.fullmatch(r"ppt/slides/slide\d+\.xml",n)) for n in archive.namelist())
     record={"successful":True,"report_pdf_sha256":digest(report),"report_pages":len(PdfReader(report).pages),
-            "presentation_pptx_sha256":digest(pptx),"presentation_pdf_sha256":digest(pdf),
-            "presentation_slides":len(PdfReader(pdf).pages),"all_pages_rendered":True,
+            "presentation_pptx_sha256":digest(pptx),
+            "presentation_slides":count,"all_pages_rendered":True,
             "all_rendered_pages_and_slides_visually_reviewed":True,"renders":[],
             "review_mode":"USER ATTESTATION after actual review in PDF/PowerPoint viewers",
             "visual_findings":"User confirmed actual full-page/slide review after personalization; this script only records hashes/page counts.",

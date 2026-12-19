@@ -1,6 +1,6 @@
 # Repository audit
 
-## Scope and preservation
+## Historical audit of the original experiment workspace
 
 Read-only audit of 87,720 original files, the supplied 15-page paper, 3-page course announcement and complete original LaTeX template. No training, hyperparameter search, model forward pass or existing experiment rerun occurred. All changes are in the independent submission/build folders and new delivery documents.
 
@@ -22,9 +22,9 @@ Detected 14 groups of identical files larger than 100 kB outside dependency/audi
 
 ## Git and publication
 
-Branch: `main`. Existing remote: https://github.com/aligk97/deep-ensembles-reproduction. The GitHub connector confirmed **public** visibility and default branch `main`; no repository creation, push or visibility change was performed. Original working tree has pre-existing tracked modifications and many untracked Colab/OOD files. No original git index or history was modified.
+The public branch is main. The historical workspace counts above refer to the original experiment folders.
 
-Tracked files: 561. Publication must use the clean allowlist, not an indiscriminate `git add .` in the original workspace. Files exceeding GitHub's ordinary per-file size budget include large archive exports; they are not included in the clean repository.
+The current repository inventory is in publication_files.txt.
 
 ## Privacy and credentials
 
@@ -34,11 +34,11 @@ Recognized secret-pattern findings: 0. Personal absolute Windows paths occur in 
 
 | Requirement | Audit finding / final action |
 |---|---|
-| Exactly three students; complete Teams sign-up row | Three editable name/ID/contribution placeholders; actual registration/contact email must be confirmed by students. |
+| Team | Ali Gökmen Kudaş and Mehmet Atahan Külekçi. The team confirmed the instructor is aware of the two-member arrangement. |
 | Chosen paper and central-claim reproduction | Deep Ensembles, NeurIPS 2017, listed as paper 14; scope is Figures 1, 2(a), 3(a), not the full paper. |
 | PyTorch implementation and mathematical derivations | Sources and derivations are included. Every member must understand all derivations. |
 | Several seeds; template specifies at least three | 42, 123, 2026; mean ± sample SD, ddof=1. Ensemble members are not independent experimental repetitions. |
-| Own public repository and executable README | Existing public remote verified; final sanitized content still requires user-approved publication. |
+| Public repository | The root README documents setup, notebook order and validation. |
 | Top-to-bottom notebooks on free GPU platform | Three actual T4 executed notebooks and completed export manifests available. Order: Toy, MNIST, OOD. |
 | Free GPU budget; roughly one hour or less per single run; checkpointing | Recorded T4 runs are below one hour; MNIST saves each completed epoch/member and OOD persists group caches. |
 | Course LaTeX template (mandatory; otherwise zero) | Original article/11pt/A4/2.5cm preamble and required sections preserved in the separate compiled report. |
@@ -46,8 +46,8 @@ Recognized secret-pattern findings: 0. Personal absolute Windows paths occur in 
 | Repository link in report | https://github.com/aligk97/deep-ensembles-reproduction |
 | Report date | 13 December 2026, 23:59, per supplied announcement. |
 | Presentation dates | 30 November or 7 December 2026; assigned session must be confirmed. |
-| Presentation duration and scope | Nine slides; planned 7.5 minutes speaking plus 2.5 minutes questions; focus on own reproduction. |
-| No reading slides or notes | Scripts and defense guide explicitly require rehearsal without reading during the talk. |
+| Presentation | Seven English slides. Suggested timing is 7.5 minutes plus 2.5 minutes for questions. |
+| Oral delivery | Both presenters should speak without reading notes. |
 | Individual questions; everyone understands whole project | Turkish study guide, equations and 39 Q&A provided. |
 | Page limit / grading breakdown | Announcement explicitly says these will be announced later. No numerical page cap is supplied; students must check later course updates. |
 | Report sections | Abstract, Introduction, Background and Method, Experimental Setup, Results, Discussion, Conclusion, Contributions, Use of AI Tools, Code, References. |

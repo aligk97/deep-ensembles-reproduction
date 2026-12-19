@@ -86,10 +86,8 @@ Entropy H=−Σp_bar ln p_bar; unit nat, K=10 için [0,ln10]. Gap=mean OOD−mea
 | Predictive entropy/AUROC | `mnist_notmnist_ood/metrics.py` | 36 raw / 12 summary rows |
 | Delivery numeric checks | `scripts/validate_delivery.py` | FINAL_VALIDATION_REPORT |
 
-## 8. Üç kişi için çalışma planı
+## 8. İki kişilik prova
 
-Her üye önce aynı üç teori türetimini boş kağıtta yapsın. Sonra sırayla bir deney anlatırken diğer ikisi soru sorsun; bir sonraki provada rolleri değiştirin. En son herkes rastgele seçilmiş bir dosya/CSV satırının config, seed, checkpoint ve figure provenance'ını izlesin. Sunumda Student 1/2/3 akışı yalnız süre yönetimi önerisidir; gerçek katkı tablosunu bu öneriden kopyalamayın.
+Ali ilk üç slaytta araştırma sorusunu ve dört yöntemi açıklayabilir. Atahan dördüncü slaytta regresyonu ve beşinci slaytta MNIST sonuçlarını anlatabilir. Ali altıncı slaytta AUROC değerlerini karşılaştırabilir. Atahan son slaytta sınırlılıkları özetleyebilir. Bu öneri yalnızca prova içindir.
 
-## 9. Teslim öncesi insan kontrolü
-
-İsimler, öğrenci numaraları, gerçek katkılar ve AI disclosure gözden geçirilmeli. Dersin sonradan ilan edilen sayfa sınırı ve atanan sunum günü kontrol edilmeli. Mevcut public repository URL gerçek, fakat final temiz içerik kullanıcı onayından sonra yayınlanmalı. Güncel PDF yeniden derlenip bütün sayfaları açılmalı. Sunum sesli prova edilip yaklaşık 7:30 anlatım + 2:30 soru-cevap sınırına uydurulmalı. Ders yönergesi slayt/not okumayı yasaklar; scripts yalnız prova içindir.
+Anlatıma 7,5 dakika, sorulara 2,5 dakika ayırın. İkinci provada rolleri değiştirin. İkiniz de toplam varyansı türetebilmeli, soldaki sıfır kapsama oranını ve AUROC ile doğruluk arasındaki farkı açıklayabilmelisiniz. Sunum sırasında slayttan veya nottan okumayın.

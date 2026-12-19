@@ -70,13 +70,7 @@ notebooks/Toy_Regression_Colab.ipynb
 notebooks/executed/MNIST_Deep_Ensembles_Colab_executed.ipynb
 notebooks/executed/MNIST_NotMNIST_OOD_Colab_executed.ipynb
 notebooks/executed/Toy_Regression_Colab_executed.ipynb
-presentation/Deep_Ensembles_Reproduction.pdf
-presentation/Deep_Ensembles_Reproduction.pptx
-presentation/PRESENTATION_SCRIPT_EN.md
-presentation/PRESENTATION_SCRIPT_TR.md
-presentation/README.md
-presentation/SLIDE_SPEC.json
-presentation/SLIDE_TIMING.md
+presentation/Deep_Ensembles_Two_Members_EN.pptx
 publication_files.txt
 report/README.md
 report/figures/figure1_toy_colab.png

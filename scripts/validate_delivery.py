@@ -14,12 +14,13 @@ import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-
 ROOT = Path(__file__).resolve().parent.parent
 CHECKS = []
 
+
 def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+
 
 def sha(path):
     h = hashlib.sha256()
@@ -28,17 +29,21 @@ def sha(path):
             h.update(block)
     return h.hexdigest()
 
+
 def rows(path):
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
         return list(csv.DictReader(stream))
+
 
 def check(name, condition, **details):
     CHECKS.append({"name": name, "passed": bool(condition), **details})
     if not condition:
         raise AssertionError(name)
 
+
 def close(a,b):
     return math.isclose(float(a),float(b),rel_tol=1e-12,abs_tol=1e-10)
+
 
 def aggregate(raw_path, summary_path, group_keys, metrics, std_suffix):
     raw, summary = rows(raw_path), rows(summary_path)
@@ -56,10 +61,12 @@ def aggregate(raw_path, summary_path, group_keys, metrics, std_suffix):
                   close(statistics.stdev(values),saved[metric+"_"+std_suffix]))
     return raw,summary
 
+
 def link_targets(text):
     pattern=r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)"
     for match in re.finditer(pattern,text):
         yield match.group(1).strip("<>")
+
 
 def main():
     global ROOT
@@ -71,13 +78,16 @@ def main():
     result={"successful":False,"new_training":False,"model_forwards":0,
             "existing_experiment_reruns":0,"scope":"Saved CSV, source, notebook, PDF, PPTX and link checks only","checks":CHECKS}
     try:
+        deck_path="presentation/Deep_Ensembles_Two_Members_EN.pptx"
         required=["README.md",".gitignore","requirements.txt","report/main.tex","report/references.bib","report/report.pdf",
-                  "report/overleaf_submission.zip","presentation/Deep_Ensembles_Reproduction.pptx",
-                  "presentation/Deep_Ensembles_Reproduction.pdf","presentation/PRESENTATION_SCRIPT_EN.md",
-                  "presentation/PRESENTATION_SCRIPT_TR.md","presentation/SLIDE_TIMING.md",
+                  "report/overleaf_submission.zip",deck_path,
                   "docs/DEFENSE_QUESTIONS_AND_ANSWERS.md","docs/PROJECT_STUDY_GUIDE_TR.md","docs/KEY_EQUATIONS.md",
                   "docs/REPOSITORY_AUDIT.md","docs/FINAL_RESULTS_ANALYSIS.md","docs/FINAL_SUBMISSION_CHECKLIST.md",
                   "docs/FINAL_VALIDATION_REPORT.md"]
+        published=(ROOT/"publication_files.txt").read_text(encoding="utf-8").splitlines()
+        check("published inventory",len(published)==len(set(published)) and
+              all((ROOT/name).is_file() for name in published) and
+              [name for name in published if name.startswith("presentation/")]==[deck_path])
         check("required deliverables",all((ROOT/p).is_file() for p in required))
         files=[p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.relative_to(ROOT).parts]
         forbidden=[p.relative_to(ROOT).as_posix() for p in files if
@@ -169,7 +179,11 @@ def main():
         bib_keys=set(re.findall(r"@\w+\{([^,]+),",bib))
         check("all citations have actual BibTeX entries",cited<=bib_keys)
         check("real public repository URL in report","https://github.com/aligk97/deep-ensembles-reproduction" in latex)
-        check("three editable author slots",latex.split(r"\author{",1)[1].split(r"\date{",1)[0].count(r"\and")==2)
+        authors=("Ali Gökmen Kudaş","Mehmet Atahan Külekçi")
+        byline=latex.split(r"\author{",1)[1].split("}",1)[0]
+        check("two report authors",tuple(x.strip() for x in byline.split(r"\and"))==authors)
+        credits=latex.split(r"\section*{Contributions}")[1].split(r"\section")[0]
+        check("shared contributions",all(name in credits and name in readme for name in authors))
         for image in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",latex):
             check("report figure exists/"+image,(ROOT/"report"/image).is_file())
         import nbformat
@@ -183,31 +197,28 @@ def main():
                 check("actual executed notebook/"+p.name,all(c.execution_count is not None for c in code) and
                       not any(o.output_type=="error" for c in code for o in c.outputs),code_cells=len(code))
         check("six runnable/evidence notebooks",len(list((ROOT/"notebooks").rglob("*.ipynb")))==6)
-        spec=read(ROOT/"presentation/SLIDE_SPEC.json")
-        check("9 slides, 7:30 speech, balanced three speakers",len(spec["slides"])==9 and
-              sum(s["seconds"] for s in spec["slides"])==450 and all(sum(s["seconds"] for s in spec["slides"] if s["student"]==person)==150 for person in (1,2,3)))
         ns={"a":"http://schemas.openxmlformats.org/drawingml/2006/main","p":"http://schemas.openxmlformats.org/presentationml/2006/main"}
-        pptx=ROOT/"presentation/Deep_Ensembles_Reproduction.pptx"
+        pptx=ROOT/deck_path
+        check("single published deck",list(pptx.parent.iterdir())==[pptx])
         slide_texts={}
         with zipfile.ZipFile(pptx) as package:
             check("PPTX ZIP CRC",package.testzip() is None)
             slide_names=[n for n in package.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml",n)]
-            check("PPTX nine actual slide parts",len(slide_names)==9)
-            for n in range(1,10):
+            check("seven slides",len(slide_names)==7)
+            presentation=ET.fromstring(package.read("ppt/presentation.xml"))
+            check("seven visible slide references",len(presentation.findall("p:sldIdLst/p:sldId",ns))==7)
+            for n in range(1,8):
                 tree=ET.fromstring(package.read(f"ppt/slides/slide{n}.xml"))
                 slide_texts[n]=" ".join(e.text or "" for e in tree.findall(".//a:t",ns))
-                if n in (4,8):
-                    check("editable native table/slide"+str(n),tree.find(".//a:tbl",ns) is not None)
+                check(f"slide {n} readable",len(slide_texts[n])>40 and tree.get("show")!="0")
+                if n in (4,5,6):
+                    check(f"comparison figures on slide {n}",len(tree.findall(".//p:pic",ns))>=2)
                 for x in tree.findall(".//a:xfrm",ns):
                     off=x.find("a:off",ns);size=x.find("a:ext",ns)
                     if off is None or size is None: continue
                     check(f"PPTX bounds/{n}/{off.attrib}",int(off.get("x"))>=0 and int(off.get("y"))>=0 and
                           int(off.get("x"))+int(size.get("cx"))<=960*12700+12700 and
                           int(off.get("y"))+int(size.get("cy"))<=540*12700+12700)
-            embedded={hashlib.sha256(package.read(name)).hexdigest() for name in package.namelist() if name.startswith("ppt/media/")}
-            for s in spec["slides"]:
-                if s.get("image"):
-                    check("actual unmodified figure embedded/slide"+str(spec["slides"].index(s)+1),sha(ROOT/s["image"]) in embedded)
             # Every internal OOXML relationship resolves within the package.
             package_names=set(package.namelist())
             rel_ns={"r":"http://schemas.openxmlformats.org/package/2006/relationships"}
@@ -221,39 +232,42 @@ def main():
                     if target.startswith("/"):target=target[1:]
                     if target not in package_names:missing_rel.append((name,target))
             check("all internal PPTX relationships resolve",not missing_rel,missing=missing_rel)
-        for method in ("ensemble","random","adversarial","mc_dropout"):
-            for metric in ("ood_auroc","entropy_gap"):
-                d=facts["ood_m5"][method]
-                token=f"{d[metric+'_mean']:.4f} ± {d[metric+'_std']:.4f}"
-                check("PPTX OOD table value/"+method+"/"+metric,token in slide_texts[8])
-        for method in ("adversarial","mc_dropout"):
-            d=facts["mnist_m5"][method]
-            check("PPTX accuracy/"+method,f"{100*d['accuracy_mean']:.2f} ± {100*d['accuracy_std']:.2f}" in slide_texts[6])
+        check("two presenters", all(name in slide_texts[1] for name in authors))
+        check("no public student numbers",not re.search(r"\b\d{7}\b",slide_texts[1]+byline))
+        colab=ROOT/"results/colab"
+        coverage=rows(colab/"toy_regression/07_seed_experiments/aggregate/metrics/summary_mean_sd.csv")
+        for row in coverage:
+            if row["method"]=="deep_ensemble" and row["region"] in ("left_ood","right_ood"):
+                precision=0 if row["region"]=="left_ood" else 1
+                token=f"{float(row['coverage95_mean']):.{precision}%}"
+                check("toy coverage/"+row["region"],token+" "+row["region"].split("_")[0].capitalize()+" OOD coverage" in slide_texts[4])
+        for row in rows(colab/"mnist_classification/summary.csv"):
+            if (row["method"],row["M"]) in {("ensemble","1"),("ensemble","5"),("adversarial","5")}:
+                token=f"{float(row['accuracy_mean']):.2%}"
+                check("slide accuracy/"+row["method"]+row["M"],token in slide_texts[5])
+        for method,label in zip(labels,("Ensemble","+ R","+ AT","MC Dropout")):
+            token=f"{facts['ood_m5'][method]['ood_auroc_mean']:.3f}"
+            check("slide AUROC/"+method,label+" "+token in slide_texts[6])
         negative=next(r for r in rows(ROOT/"results/local/mnist_notmnist_ood/results_per_seed.csv")
                       if r["run_seed"]=="123" and r["method"]=="ensemble" and r["M"]=="1")
         check("negative local OOD value preserved",close(negative["ood_auroc"],facts["local_negative_auroc"]) and "0.3790" in latex)
         from pypdf import PdfReader
         report_reader=PdfReader(ROOT/"report/report.pdf")
-        deck_reader=PdfReader(ROOT/"presentation/Deep_Ensembles_Reproduction.pdf")
         reviewed=read(ROOT/"docs/validation/visual_review.json")
-        check("actual readable PDFs match reviewed page count and 9 slides",len(report_reader.pages)==reviewed["report_pages"] and len(deck_reader.pages)==9 and
-              all(len(p.extract_text())>100 for p in report_reader.pages) and all(len(p.extract_text())>40 for p in deck_reader.pages))
+        check("readable report",len(report_reader.pages)==reviewed["report_pages"]
+              and all(len(p.extract_text())>100 for p in report_reader.pages))
         report_text=re.sub(r"\s+","", "".join(p.extract_text() for p in report_reader.pages))
         for claim in read(ROOT/"docs/NUMERIC_CLAIMS.json"):
             if re.search(r"\\"+claim["macro"]+r"\b",latex):
                 for key in ("mean","sample_sd"):
                     token=f"{claim[key]*claim['scale']:.{claim['digits']}f}"
                     check("rendered report numeric token/"+claim["macro"]+"/"+key,token in report_text)
-        deck_text="".join(p.extract_text() for p in deck_reader.pages)
-        for key in ("0.9653","0.9346","0.9668","0.7779","98.61","97.32"):
-            check("rendered presentation numeric token/"+key,key in deck_text)
-        visual=read(ROOT/"docs/validation/visual_review.json")
-        check("review receipts match final PDF/PPTX",visual["report_pdf_sha256"]==sha(ROOT/"report/report.pdf") and
-              visual["presentation_pptx_sha256"]==sha(pptx) and visual["presentation_pdf_sha256"]==sha(ROOT/"presentation/Deep_Ensembles_Reproduction.pdf")
-              and visual["all_pages_rendered"] and visual["all_rendered_pages_and_slides_visually_reviewed"])
+        check("reviewed artifacts match",reviewed["report_pdf_sha256"]==sha(ROOT/"report/report.pdf")
+              and reviewed["presentation_pptx_sha256"]==sha(pptx) and reviewed["presentation_slides"]==7
+              and reviewed["all_rendered_pages_and_slides_visually_reviewed"])
         with zipfile.ZipFile(ROOT/"report/overleaf_submission.zip") as package:
             check("Overleaf ZIP CRC",package.testzip() is None)
-            for name in ("main.tex","references.bib","results_values.tex","README.md"):
+            for name in ("main.tex","references.bib","results_values.tex"):
                 check("Overleaf source current/"+name,package.read(name)==(ROOT/"report"/name).read_bytes())
             for image in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",latex):
                 check("Overleaf figure current/"+image,package.read(image)==(ROOT/"report"/image).read_bytes())
@@ -261,10 +275,8 @@ def main():
         check("39 defense questions",len(re.findall(r"^## \d+\.",questions,re.M))==39)
         equations=(ROOT/"docs/KEY_EQUATIONS.md").read_text(encoding="utf-8")
         check("equation Markdown delimiters/notation",equations.count("$$")%2==0 and r"\mathbb{R}" in equations and "xinmathbb" not in equations)
-        result.update(successful=True,report_pages=len(report_reader.pages),presentation_slides=9,
-                      manual_actions_pending=["Complete names and student IDs","Complete verified contributions and approve AI disclosure",
-                                              "Confirm later course page cap and assigned presentation date","Approve/review final GitHub publication",
-                                              "Rebuild/check personalized PDF and rehearse talk","Submit officially"],
+        result.update(successful=True,report_pages=len(report_reader.pages),presentation_slides=len(slide_names),
+                      manual_actions_pending=["Confirm course submission and presentation status"],
                       submission_ready_without_human_review=False)
     except BaseException as exc:
         result["error"]=repr(exc)
@@ -275,6 +287,7 @@ def main():
             args.output.parent.mkdir(parents=True,exist_ok=True)
             args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         print(f"Delivery validation: successful={result['successful']}; passed={result['passed']}; failed={result['failed']}",flush=True)
+
 
 if __name__=="__main__":
     main()

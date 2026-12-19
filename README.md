@@ -108,4 +108,13 @@ ChatGPT and Codex assisted implementation/debugging, test and notebook preparati
 - [Defense Q&A](docs/DEFENSE_QUESTIONS_AND_ANSWERS.md), [study guide](docs/PROJECT_STUDY_GUIDE_TR.md), [equations](docs/KEY_EQUATIONS.md)
 - [Audit](docs/REPOSITORY_AUDIT.md), [validation report](docs/FINAL_VALIDATION_REPORT.md), [publication instructions](docs/PUBLISHING.md)
 
- Run `python -B scripts/validate_delivery.py` for saved-result aggregation, numeric provenance, links, notebook structure and source integrity checks. It never trains models or runs checkpoint inference. The report uses the existing public repository URL https://github.com/aligk97/deep-ensembles-reproduction. 
+## Validate the saved results
+
+Install the validation dependencies outside the repository, then run from the repository root.
+
+```bash
+python -m pip install -r requirements-validation.txt
+python -B scripts/validate_delivery.py
+```
+
+This checks saved metrics, report sources, the public PDF, the seven-slide PowerPoint and notebook structure. It also checks the recorded execution outputs. It does not launch Colab or retrain models. The two authors share responsibility for all three experiments. The course copy of the report includes student IDs, which are omitted from the public documents.

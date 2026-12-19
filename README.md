@@ -34,7 +34,7 @@ notebooks/executed/    actual executed T4 notebook evidence
 results/local/         saved local tables, metadata and figures
 results/colab/         saved Colab tables, metadata and figures
 report/                instructor-template LaTeX, figures and compiled PDF
-presentation/          nine-slide PPTX/PDF and rehearsal scripts
+presentation/          seven-slide English PowerPoint
 docs/                  audit, deviations, study and defense material
 scripts/               delivery-only numeric/link/source checks
 ```
@@ -104,8 +104,7 @@ ChatGPT and Codex assisted implementation/debugging, test and notebook preparati
 ## Report, presentation and checks
 
 - [Compiled course-template report](report/report.pdf), [LaTeX source](report/main.tex), [Overleaf ZIP](report/overleaf_submission.zip)
-- [Presentation PPTX](presentation/Deep_Ensembles_Reproduction.pptx), [PDF](presentation/Deep_Ensembles_Reproduction.pdf)
-- [English script](presentation/PRESENTATION_SCRIPT_EN.md), [Turkish script](presentation/PRESENTATION_SCRIPT_TR.md)
+- [Presentation PPTX](presentation/Deep_Ensembles_Two_Members_EN.pptx)
 - [Defense Q&A](docs/DEFENSE_QUESTIONS_AND_ANSWERS.md), [study guide](docs/PROJECT_STUDY_GUIDE_TR.md), [equations](docs/KEY_EQUATIONS.md)
 - [Audit](docs/REPOSITORY_AUDIT.md), [validation report](docs/FINAL_VALIDATION_REPORT.md), [publication instructions](docs/PUBLISHING.md)
 

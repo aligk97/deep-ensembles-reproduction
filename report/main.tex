@@ -49,8 +49,8 @@
 \input{results_values.tex}
 \title{Reproducing ``\textit{Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles}''\\[0.3em]
 \large CMP4509 Introduction to Deep Learning --- Term Project Report}
-\author{Student 1 [Full Name, ID] \and Student 2 [Full Name, ID] \and Student 3 [Full Name, ID]}
-\date{26 November 2026}
+\author{Ali Gökmen Kudaş \and Mehmet Atahan Külekçi}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -141,7 +141,7 @@ We use run seeds $42,123,2026$ throughout. One ensemble is one experimental run,
 \end{equation}
 Error bars and tables use this sample SD (ddof=1), not a standard error or confidence interval. All seeds share the fixed data/split, so this spread does not measure variation across datasets.
 
-All primary results use the completed Colab Tesla T4 runs. Local RTX~4070~Ti~SUPER results are supplementary. Colab uses Python~3.13.16, PyTorch~2.14.1+cu130, CUDA~13.0 and NumPy~2.4.6. The local stack uses PyTorch~2.11.0+cu128 and CUDA~12.8. Floating-point and optimization trajectories need not match bitwise across these environments. Final-delivery preparation involved no retraining, inference rerun or hyperparameter tuning.
+All primary results use the completed Colab Tesla T4 runs. Local RTX~4070~Ti~SUPER results are supplementary. Colab uses Python~3.13.16, PyTorch~2.14.1+cu130, CUDA~13.0 and NumPy~2.4.6. The local stack uses PyTorch~2.11.0+cu128 and CUDA~12.8. Floating-point and optimization trajectories need not match bitwise across these environments.
 
 \subsection{Toy regression}
 We preserve one 20-point CSV generated with data seed 42, $x\sim U[-4,4]$, $y=x^3+\eta$, $\eta\sim\mathcal N(0,9)$. MSE uses a $1$--$50$--$1$ ReLU MLP (151 parameters); Gaussian networks use $1$--$50$--$2$ (202 parameters). Every model uses 3,000 full-batch Adam epochs \citep{kingma2015adam}, lr $0.01$ for MSE and $0.001$ for Gaussian NLL, default betas $(0.9,0.999)$, optimizer epsilon $10^{-8}$ and zero weight decay. The Gaussian models normalize targets using training mean $12.5197773$ and population SD $20.4321270$. FGSM epsilon is $0.06608958$, 1\% of the observed input range. Seed experiments use member seed $100s+j$, $j=0,\ldots,4$; single models use $j=0$.
@@ -252,20 +252,17 @@ Our scope excludes the original larger ensemble grids, other architectures/datas
 We reproduced three selected Deep Ensembles experiments with three seeds and verified actual T4 evidence. Classification and MNIST/NotMNIST uncertainty show the expected qualitative ensemble advantage under the tested budget. Toy regression provides a substantive counterexample to uniformly reliable extrapolation: left-OOD coverage fails in every run. The appropriate conclusion is a limited, transparent reproduction with documented successes and failures, not an exact or complete replication of the paper.
 
 \section*{Contributions}
-Student 1 [Full Name, ID]: [Replace with verified implementation, derivation, experiment or writing contributions and evidence from files or commits].
-
-Student 2 [Full Name, ID]: [Replace with verified contributions and evidence from files or commits].
-
-Student 3 [Full Name, ID]: [Replace with verified contributions and evidence from files or commits]. All members must independently understand the complete method, code and derivations. These placeholders do not assert a division of work.
+Ali Gökmen Kudaş and Mehmet Atahan Külekçi worked jointly on the mathematical derivations, PyTorch implementation and experimental design. Together we ran the toy regression, MNIST classification and NotMNIST evaluation, interpreted the results across seeds, and prepared the figures, report and presentation.
 
 \section*{Use of AI Tools}
-ChatGPT and Codex assisted code implementation/debugging, notebook and test preparation, saved-results auditing, documentation, mathematical exposition and report/presentation drafting and checking. Numerical results originate in saved program outputs from actual experiments, not generated values. The students must independently verify and understand all derivations and implementation decisions, complete the genuine contribution record, and approve this assisted draft before submission. No other AI tools are claimed.
+We used ChatGPT and Codex to help implement and debug code, prepare notebooks and tests, check saved results, and draft and revise the documentation, mathematical explanations, report and slides. The numerical results come from the saved experiment outputs.
 
 \section*{Code}
 \url{https://github.com/aligk97/deep-ensembles-reproduction}
 
-The existing repository is public. The accompanying clean final-delivery tree contains runnable notebook sources, local/Colab result tables, evidence and this report. Publication of that final tree still requires the students' reviewed push/merge; this preparation did not publish changes. Notebook order is Toy Regression, MNIST Classification, then OOD using the classifier's Drive RUN\_ID or complete export ZIP. Saved preparation checks are distinguished from the recorded real T4 experiments.
+Run the Colab notebooks in this order: toy regression, MNIST classification, then OOD evaluation. For the last step, use the MNIST run identifier or its complete exported ZIP so that the OOD evaluation uses the same trained classifiers.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}
+

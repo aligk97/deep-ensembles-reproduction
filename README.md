@@ -97,13 +97,9 @@ See [DIFFERENCES.md](docs/DIFFERENCES.md). We reproduce selected figures, not th
 
 ## Authors, contributions and AI disclosure
 
-| Author | Student ID | Verified contribution |
-|---|---|---|
-| [Student 1 full name] | [Student 1 ID] | [Complete from actual work/commits] |
-| [Student 2 full name] | [Student 2 ID] | [Complete from actual work/commits] |
-| [Student 3 full name] | [Student 3 ID] | [Complete from actual work/commits] |
+Ali Gökmen Kudaş and Mehmet Atahan Külekçi worked jointly on the mathematical derivations, PyTorch implementation and experimental design. Together we ran the toy regression, MNIST classification and NotMNIST evaluation, interpreted the results across seeds, and prepared the figures, report and presentation.
 
-Names, IDs and individual contributions are deliberately not inferred from a computer username or a suggested division of work. ChatGPT and Codex assisted implementation/debugging, test and notebook preparation, analysis, documentation, derivations, report and presentation drafting/validation. Students must independently verify, understand and approve the final work. Numerical findings come from saved experiment outputs, not invented AI values.
+ChatGPT and Codex assisted implementation/debugging, test and notebook preparation, analysis, documentation, derivations, report and presentation drafting/validation. Numerical findings come from saved experiment outputs, not invented AI values.
 
 ## Report, presentation and checks
 
@@ -113,4 +109,4 @@ Names, IDs and individual contributions are deliberately not inferred from a com
 - [Defense Q&A](docs/DEFENSE_QUESTIONS_AND_ANSWERS.md), [study guide](docs/PROJECT_STUDY_GUIDE_TR.md), [equations](docs/KEY_EQUATIONS.md)
 - [Audit](docs/REPOSITORY_AUDIT.md), [validation report](docs/FINAL_VALIDATION_REPORT.md), [publication instructions](docs/PUBLISHING.md)
 
- Run `python -B scripts/validate_delivery.py` for saved-result aggregation, numeric provenance, links, notebook structure and source integrity checks. It never trains models or runs checkpoint inference. The report uses the existing public repository URL https://github.com/aligk97/deep-ensembles-reproduction; final delivery content still requires reviewed publication by the students. 
+ Run `python -B scripts/validate_delivery.py` for saved-result aggregation, numeric provenance, links, notebook structure and source integrity checks. It never trains models or runs checkpoint inference. The report uses the existing public repository URL https://github.com/aligk97/deep-ensembles-reproduction. 

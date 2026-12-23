@@ -35,7 +35,7 @@ results/local/         saved local tables, metadata and figures
 results/colab/         saved Colab tables, metadata and figures
 report/                instructor-template LaTeX, figures and compiled PDF
 presentation/          seven-slide English PowerPoint
-docs/                  audit, deviations, study and defense material
+docs/                  experimental differences, analysis and validation records
 scripts/               delivery-only numeric/link/source checks
 ```
 
@@ -103,10 +103,8 @@ ChatGPT and Codex assisted implementation/debugging, test and notebook preparati
 
 ## Report, presentation and checks
 
-- [Compiled course-template report](report/report.pdf), [LaTeX source](report/main.tex), [Overleaf ZIP](report/overleaf_submission.zip)
+- [Compiled course-template report](report/report.pdf), [LaTeX source](report/main.tex)
 - [Presentation PPTX](presentation/Deep_Ensembles_Two_Members_EN.pptx)
-- [Defense Q&A](docs/DEFENSE_QUESTIONS_AND_ANSWERS.md), [study guide](docs/PROJECT_STUDY_GUIDE_TR.md), [equations](docs/KEY_EQUATIONS.md)
-- [Audit](docs/REPOSITORY_AUDIT.md), [validation report](docs/FINAL_VALIDATION_REPORT.md), [publication instructions](docs/PUBLISHING.md)
 
 ## Validate the saved results
 

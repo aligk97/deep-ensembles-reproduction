@@ -80,13 +80,10 @@ def main():
     try:
         deck_path="presentation/Deep_Ensembles_Two_Members_EN.pptx"
         required=["README.md",".gitignore","requirements.txt","report/main.tex","report/references.bib","report/report.pdf",
-                  "report/overleaf_submission.zip",deck_path,
-                  "docs/DEFENSE_QUESTIONS_AND_ANSWERS.md","docs/PROJECT_STUDY_GUIDE_TR.md","docs/KEY_EQUATIONS.md",
-                  "docs/REPOSITORY_AUDIT.md","docs/FINAL_RESULTS_ANALYSIS.md","docs/FINAL_SUBMISSION_CHECKLIST.md",
-                  "docs/FINAL_VALIDATION_REPORT.md"]
+                  deck_path,"docs/FINAL_RESULTS_ANALYSIS.md","docs/DIFFERENCES.md"]
         published=(ROOT/"publication_files.txt").read_text(encoding="utf-8").splitlines()
         check("published inventory",len(published)==len(set(published)) and
-              all((ROOT/name).is_file() for name in published) and
+              all((ROOT/name).is_file() for name in published) and not list((ROOT/"report").glob("CMP4509*")) and
               [name for name in published if name.startswith("presentation/")]==[deck_path])
         check("required deliverables",all((ROOT/p).is_file() for p in required))
         files=[p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.relative_to(ROOT).parts]
@@ -180,9 +177,9 @@ def main():
         check("all citations have actual BibTeX entries",cited<=bib_keys)
         check("real public repository URL in report","https://github.com/aligk97/deep-ensembles-reproduction" in latex)
         authors=("Ali Gökmen Kudaş","Mehmet Atahan Külekçi")
-        byline=latex.split(r"\author{",1)[1].split("}",1)[0]
+        byline=latex.replace(r"\c{s}","ş").split(r"\author{",1)[1].split("}",1)[0]
         check("two report authors",tuple(x.strip() for x in byline.split(r"\and"))==authors)
-        credits=latex.split(r"\section*{Contributions}")[1].split(r"\section")[0]
+        credits=latex.replace(r"\c{s}","ş").split(r"\section*{Contributions}")[1].split(r"\section")[0]
         check("shared contributions",all(name in credits and name in readme for name in authors))
         for image in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",latex):
             check("report figure exists/"+image,(ROOT/"report"/image).is_file())
@@ -265,16 +262,8 @@ def main():
         check("reviewed artifacts match",reviewed["report_pdf_sha256"]==sha(ROOT/"report/report.pdf")
               and reviewed["presentation_pptx_sha256"]==sha(pptx) and reviewed["presentation_slides"]==7
               and reviewed["all_rendered_pages_and_slides_visually_reviewed"])
-        with zipfile.ZipFile(ROOT/"report/overleaf_submission.zip") as package:
-            check("Overleaf ZIP CRC",package.testzip() is None)
-            for name in ("main.tex","references.bib","results_values.tex"):
-                check("Overleaf source current/"+name,package.read(name)==(ROOT/"report"/name).read_bytes())
-            for image in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",latex):
-                check("Overleaf figure current/"+image,package.read(image)==(ROOT/"report"/image).read_bytes())
-        questions=(ROOT/"docs/DEFENSE_QUESTIONS_AND_ANSWERS.md").read_text(encoding="utf-8")
-        check("39 defense questions",len(re.findall(r"^## \d+\.",questions,re.M))==39)
-        equations=(ROOT/"docs/KEY_EQUATIONS.md").read_text(encoding="utf-8")
-        check("equation Markdown delimiters/notation",equations.count("$$")%2==0 and r"\mathbb{R}" in equations and "xinmathbb" not in equations)
+        check("public PDF omits student IDs",not re.search(r"\b\d{7}\b",report_reader.pages[0].extract_text()))
+        check("no nested archives in report",not list((ROOT/"report").glob("*.zip")))
         result.update(successful=True,report_pages=len(report_reader.pages),presentation_slides=len(slide_names),
                       manual_actions_pending=["Confirm course submission and presentation status"],
                       submission_ready_without_human_review=False)

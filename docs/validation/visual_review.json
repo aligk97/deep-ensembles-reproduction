@@ -1,11 +1,11 @@
 {
   "successful": true,
-  "report_pdf_sha256": "ce279649329359e9f9b114a42a2c67f30a8004c70c2e08ceb9589339c889510d",
+  "report_pdf_sha256": "8f0d4eabcc3a13219403369eec695e080d5b6eb408a227b67014da6615de86f6",
   "report_pages": 10,
   "presentation_pptx_sha256": "ec15e7b5cb45fdd328f8accfe2fa2af28948bdd06d86a32c20a6876180aab806",
   "presentation_slides": 7,
   "all_pages_rendered": true,
   "all_rendered_pages_and_slides_visually_reviewed": true,
-  "review_mode": "Assistant inspection of rendered contact sheets using Poppler and LibreOffice",
+  "review_mode": "Rendered PDF contact sheet reviewed. Prior slide review retained for the identical PPTX.",
   "visual_findings": "No obvious clipping or blank pages at overview scale. Small plot labels require zoom for detailed reading."
 }

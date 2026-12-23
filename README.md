@@ -21,7 +21,7 @@ Classification accuracy alone is insufficient to assess model reliability, makin
 | Ensemble + AT | 98.61 ± 0.09 | 0.0498 ± 0.0039 | 0.00225 ± 0.00015 | 0.9668 ± 0.0023 |
 | MC Dropout | 97.32 ± 0.22 | 0.0986 ± 0.0070 | 0.00420 ± 0.00037 | 0.7779 ± 0.0736 |
 
-The negative local Ensemble M=1, seed=123 AUROC=0.3790 is preserved. Full tables, including all M values, high toy NLLs and failures, are under [results](results/) and [final analysis](docs/FINAL_RESULTS_ANALYSIS.md).
+The below-chance local Ensemble M=1, seed=123 AUROC=0.3790 is preserved. Full tables, including all M values, high toy NLLs and failures, are under [results](results/) and [final analysis](docs/FINAL_RESULTS_ANALYSIS.md).
 
 ## Repository structure
 

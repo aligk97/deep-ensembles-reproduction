@@ -54,7 +54,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Neural networks can be accurate while assigning excessive confidence to unfamiliar inputs. We reproduce selected experiments of \citet{lakshminarayanan2017simple}: cubic toy regression, MNIST classification and MNIST/NotMNIST out-of-distribution (OOD) uncertainty. Three training seeds and a resource-scaled PyTorch implementation run on both a local GPU and an actual free Google Colab Tesla T4. We consistently use Colab as the primary reporting environment and local runs as supplementary evidence. At five members, adversarially trained ensembles achieve $\MNISTATAccuracy\%$ MNIST accuracy and $\OODATAUROC$ entropy-based OOD AUROC, versus $\MNISTDropoutAccuracy\%$ and $\OODDropoutAUROC$ for five MC Dropout passes. These results support the selected classification/OOD trend, with no significance claim. Toy regression is only a partial reproduction: all methods have zero left-OOD 95\% noisy-observation coverage in every seed in both environments. We preserve these failures, distinguish learned and between-model variance, document all deviations and verify the identity of the reused OOD checkpoints.
+Neural networks can be accurate while assigning excessive confidence to unfamiliar inputs. We reproduce selected experiments of \citet{lakshminarayanan2017simple}: cubic toy regression, MNIST classification and MNIST/NotMNIST out-of-distribution (OOD) uncertainty. We trained the PyTorch models with three seeds on a free Google Colab Tesla T4 and repeated the experiments locally. We report Colab results throughout and use local runs to check reproducibility. At five members, adversarially trained ensembles achieve $\MNISTATAccuracy\%$ MNIST accuracy and $\OODATAUROC$ entropy-based OOD AUROC, versus $\MNISTDropoutAccuracy\%$ and $\OODDropoutAUROC$ for five MC Dropout passes. These results support the selected classification/OOD trend, with no significance claim. Toy regression is only a partial reproduction: all methods have zero left-OOD 95\% noisy-observation coverage in every seed in both environments. The networks agreed closely on some inputs where all of them made large errors.
 \end{abstract}
 
 \section{Introduction}
@@ -66,7 +66,7 @@ Predictive uncertainty asks how much trust to place in a prediction, including w
 \section{Background and Method}
 \label{sec:method}
 \subsection{Predictive distributions and proper scoring rules}
-Let $\mathcal D=\{(x_n,y_n)\}_{n=1}^N$, with $x_n\in\R^d$. A network with parameters $\theta$ specifies a predictive distribution $p_\theta(y\mid x)$. A minibatch input has shape $[B,d]$. For regression the network outputs mean and variance tensors $[B,1]$; for classification it outputs probabilities $[B,K]$.
+Let $\mathcal D=\{(x_n,y_n)\}_{n=1}^N$, where $N$ counts observations, $x_n\in\R^d$ contains $d$ input features and $y_n$ is the target. Let $B$ denote batch size and $K$ the number of classes. A network with trainable parameters $\theta$ specifies a predictive distribution $p_\theta(y\mid x)$. A minibatch input has shape $[B,d]$. For regression the network outputs mean and variance tensors $[B,1]$; for classification it outputs probabilities $[B,K]$.
 
 A loss is proper if the true conditional distribution $q$ minimizes its conditional expectation. For log loss,
 \begin{align}
@@ -82,7 +82,7 @@ Assume $Y\mid x\sim\mathcal N(\mu_\theta(x),v_\theta(x))$, $v=\sigma^2>0$. Takin
 -\log\left[(2\pi v)^{-1/2}e^{-(y-\mu)^2/(2v)}\right]
 =\tfrac12\log(2\pi)+\tfrac12\log v+\frac{(y-\mu)^2}{2v}.\label{eq:gaussian}
 \end{equation}
-The residual term discourages a small variance around errors, while $\log v$ penalizes arbitrarily broad predictions. Our output $a(x)\in\R$ becomes $v(x)=\log(1+e^{a(x)})+10^{-6}$ via numerically stable softplus. Fixed $v$ makes NLL proportional to MSE, but MSE alone does not learn input-dependent variance. An empirical variance of MSE-network predictions has no explicit observation-noise model.
+The residual term discourages a small variance around errors, while $\log v$ penalizes arbitrarily broad predictions. Our output $a(x)\in\R$ becomes $v(x)=\log(1+e^{a(x)})+10^{-6}$ via numerically stable softplus. For fixed $v$, NLL equals a scaled squared error plus a constant, but MSE alone does not learn input-dependent variance. An empirical variance of MSE-network predictions has no explicit observation-noise model.
 
 Our Gaussian toy targets use $\widetilde y=(y-\bar y)/s_y$, with statistics from training data only. Returning to physical units requires $\mu=\bar y+s_y\widetilde\mu$ and $v=s_y^2\widetilde v$. Density transformation adds $\log s_y$ to normalized NLL. Training omits constants independent of parameters; reported NLL includes the density constant and original-unit scaling.
 
@@ -100,7 +100,7 @@ This is the law of total variance, $\E_Z\operatorname{Var}(Y\mid Z)+\operatornam
 The variance in Eq.~\eqref{eq:mixture} uses divisor $M$, because it is the variance of a uniform mixture, not an unbiased sample variance estimate. We use its moment-matched Gaussian for plotted bands and moment NLL. The exact mixture density $M^{-1}\sum_m\mathcal N(y;\mu_m,v_m)$ can have very different NLL; both are retained in the repository. A $\mu_E\pm z\sqrt{v_E}$ prediction interval is conditional on this Gaussian approximation, not a confidence interval for a seed-averaged score.
 
 \subsection{Adversarial training, random perturbations and dropout}
-For a small input perturbation $\delta$, Taylor expansion gives $\ell(x+\delta,y)\simeq\ell(x,y)+\delta^Tg$, where $g=\nabla_x\ell$. Maximizing each coordinate under $|\delta_i|\leq\epsilon_i$ yields
+For a scalar loss $\ell$ and a small input perturbation $\delta\in\R^d$, Taylor expansion gives $\ell(x+\delta,y)\simeq\ell(x,y)+\delta^Tg$, where $g=\nabla_x\ell\in\R^d$ and $\epsilon_i\ge0$ bounds coordinate $i$. Maximizing each coordinate under $|\delta_i|\leq\epsilon_i$ yields
 \begin{equation}
 \delta_i^*=\epsilon_i\operatorname{sign}(g_i),\qquad
 x'=x+\delta^*,\qquad L_{\rm AT}=\ell(\theta,x,y)+\ell(\theta,x',y).\label{eq:fgsm}
@@ -149,31 +149,50 @@ We preserve one 20-point CSV generated with data seed 42, $x\sim U[-4,4]$, $y=x^
 We compare five-member MSE ensembles, single Gaussian NLL, single Gaussian NLL+AT and five-member Gaussian NLL ensembles without AT. The latter decomposes variance using Eq.~\eqref{eq:mixture}. The evaluation grid has 400 points on $[-6,6]$ and 20 fresh noisy responses at each point, with fixed evaluation seed 20261122. ID is $[-4,4]$ (266 grid points); each OOD side has 67 points. No evaluation targets enter training. Main curves show $\pm3$ SD as in the paper; separately added 95\% coverage uses $\pm1.95996398454$ SD on noisy targets. MSE proxy variance has evaluation floor $10^{-6}$ in original $y^2$ units. The fixed training sample, target normalization, chosen rates and full-batch budget are documented deviations; exact original toy optimization trajectories are not available.
 
 \subsection{MNIST classification}
-The MLP is $784$--$200$--$200$--$200$--$10$, with three ReLU and BatchNorm layers, totaling 240,610 trainable parameters. MC Dropout adds $p=0.1$ after each ReLU. Raw uint8 inputs become float32 $[0,1]$ vectors of length 784 without additional normalization. A train-only permutation with split seed 4509 allocates 55,000 images to training and 5,000 to validation; the official 10,000-image test set remains separate. This holdout and the 10-epoch budget are deviations from an exact standard-training-set reproduction.
+For MNIST \citep{mnist}, the MLP is $784$--$200$--$200$--$200$--$10$, with three ReLU and BatchNorm layers, totaling 240,610 trainable parameters. MC Dropout adds $p=0.1$ after each ReLU. Raw uint8 inputs become float32 $[0,1]$ vectors of length 784 without additional normalization. A train-only permutation with split seed 4509 allocates 55,000 images to training and 5,000 to validation; the official 10,000-image test set remains separate. This holdout and the 10-epoch budget are deviations from an exact standard-training-set reproduction.
 
-The saved final profile uses Adam lr $0.1$, betas $(0.9,0.999)$, epsilon $10^{-8}$, no weight decay, batch size 100 and evaluation batch size 1,000. Linear weights and biases use the seeded PyTorch defaults in both tasks. BatchNorm uses $\epsilon=10^{-5}$, momentum 0.1, unit scale, zero bias and running statistics. Training shuffles each epoch; epsilon uses training-only per-pixel ranges (69 constant pixels have zero epsilon). Ensemble, Ensemble+R and Ensemble+AT each train five models per seed; MC Dropout trains one and uses up to five stochastic passes. Thus $3(5+5+5+1)=48$ models support $M=1,2,3,4,5$. Test metrics use the final epoch, not test-selected checkpoints. The saved configurations fix the hyperparameters across seeds. The archives do not establish how each initial value was chosen, so we cannot verify the earlier tuning history.
+The saved final profile uses Adam lr $0.1$, betas $(0.9,0.999)$, epsilon $10^{-8}$, no weight decay, batch size 100 and evaluation batch size 1,000. Linear weights and biases use the seeded PyTorch defaults in both tasks. BatchNorm uses $\epsilon=10^{-5}$, momentum 0.1, unit scale, zero bias and running statistics. Training shuffles each epoch; epsilon uses training-only per-pixel ranges (69 constant pixels have zero epsilon). Ensemble, Ensemble+R and Ensemble+AT each train five models per seed; MC Dropout trains one and uses up to five stochastic passes. Thus $3(5+5+5+1)=48$ models support $M=1,2,3,4,5$. Test metrics use the final epoch, not test-selected checkpoints. All seeds use the same configuration.
+
+\paragraph{Choice of settings.}
+We follow \citet[Secs.~3.1, 3.4]{lakshminarayanan2017simple} for MNIST learning rate, batch size, dropout and perturbation scale. Ten epochs and five members fit the 48 models into one free GPU session but limit conclusions about convergence and larger ensembles. Full batches use all 20 toy observations per update. Normalization and smaller rates help control updates when predicted variances are small. The runs document the fixed rates and 3,000 updates, but no tuning history.
 
 \subsection{OOD evaluation and evidence}
-The MNIST test set has 10,000 images. NotMNIST small/test contains 18,726 PNGs, of which two known unreadable images are excluded, leaving all 18,724 valid 28-by-28 grayscale images. We preserve float32/255 scaling, native light-foreground polarity and no added normalization, resizing, augmentation or subsampling. The pinned archive SHA-256 is provided in repository metadata. For each method and seed, $M=1,3,5$ are prefixes of the same five-member/pass probability stack, yielding 36 seed rows and 12 summaries.
+The MNIST test set has 10,000 images. NotMNIST small \citep{notmnist} contains 18,726 PNGs, of which two known unreadable images are excluded, leaving all 18,724 valid 28-by-28 grayscale images. We preserve float32/255 scaling, native light-foreground polarity and no added normalization, resizing, augmentation or subsampling. We verified the original archive against the mirror in \citet{mirror}. The repository records its SHA-256 checksum. For each method and seed, $M=1,3,5$ are prefixes of the same five-member/pass probability stack, yielding 36 seed rows and 12 summaries.
 
-The 48 OOD checkpoint hashes agree with the completed MNIST Colab audit and the associated Figure~2(a) CSV. No OOD model is trained. Sequential loaders include final partial batches. The dropout RNG stream is seeded once per dataset/method stream; BatchNorm buffers remain fixed. Windows' case-insensitive and Linux's case-sensitive path ordering initially produced a false tensor-hash mismatch. The Colab adapter permutes images, labels and IDs together to the saved reference order: 16,719 of 18,724 positions change, no pixels change, and tensor/order hashes then agree. The actual completed Colab alignment JSON records this correction. Checkpoint source, data, configuration and runtime signatures protect cache reuse; source errors never trigger local-model fallback or training.
+All 48 checkpoint hashes match the MNIST training audit. We trained no new models. Loaders keep partial batches, with a fixed dropout seed per stream and frozen BatchNorm statistics. Windows and Linux sorted filenames differently. Restoring the reference order moved 16,719 images together with their labels and IDs without changing pixels. The resulting tensor and order hashes matched.
 
-Recorded times have different scopes: Toy's complete notebook workload is 333.21~s, MNIST invocation is 1,228.19~s, OOD's 24 inference groups total 15.91~s, and its complete inference invocation is 52.42~s. The OOD group times include loading and small audit probes, but exclude preparation/plotting; these are not normalized runtime benchmarks.
+On the T4, the toy notebook took 333~s and MNIST training and evaluation took 1,228~s. The OOD invocation took 52~s, including 16~s for the 24 inference groups.
 
 \section{Results}
 \label{sec:results}
-\subsection{Figure 1: an important partial failure}
+Table~\ref{tab:comparison} compares the three experiments at the shared ensemble size $M=5$.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Comparison with \citet{lakshminarayanan2017simple}. We estimated original errors visually from Figure~2(a). Our results use three seeds (mean $\pm$ SD), a holdout and ten MNIST epochs. Regional coverage and entropy means are additional metrics.}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.18\linewidth}p{.34\linewidth}p{.41\linewidth}@{}}
+\toprule Experiment & Original paper & Our reproduction\\\midrule
+\raggedright Toy regression (Fig.~1) & \raggedright Learned variance and model averaging improve extrapolation uncertainty. & 95\% coverage was $\ToyDeepLeftCoverage\%$ on the left and $\ToyDeepRightCoverage\%$ on the right.\\
+\raggedright MNIST error (Fig.~2a) & \raggedright About $1.1\%$ for Ensemble + AT and $1.4\%$ for MC Dropout. & $\MNISTATError\%$ for Ensemble + AT and $\MNISTDropoutError\%$ for MC Dropout.\\
+\raggedright Unseen letters (Fig.~3a) & \raggedright Ensemble entropy increases faster with $M$ than dropout entropy. & At $M=5$, mean entropy was $\OODATOOD$ nats for +AT and $\OODDropoutOOD$ for dropout.\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\subsection{Figure 1: uncertainty outside the training range}
 Figure~\ref{fig:toy} displays the first predeclared seed (42), not a visually selected best run. Table~\ref{tab:toy} aggregates all three seeds. The main plot uses $\pm3$ SD; the separately calculated coverage is for $\pm1.96$ SD on fresh noisy observations.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/figure1_toy_colab.png}
-\caption{Actual Colab toy reproduction, seed 42. Four original prediction panels compare empirical MSE variance, learned single Gaussian variance, single-model AT and a Gaussian NLL ensemble. Red points are the same 20 training observations; blue is $x^3$; gray bands are predicted mean $\pm3$ SD. All seed panels are retained in the repository. This illustrates the selected Figure~1 comparison, but the data draw/optimization differ from the original paper and the left bands miss the target curve.}
+\caption{Colab toy reproduction, seed 42. Four original prediction panels compare empirical MSE variance, learned single Gaussian variance, single-model AT and a Gaussian NLL ensemble. Red points are the same 20 training observations; blue is $x^3$; gray bands are predicted mean $\pm3$ SD. All seed panels are retained in the repository. This illustrates the selected Figure~1 comparison, but the data draw/optimization differ from the original paper and the left bands miss the target curve.}
 \label{fig:toy}
 \end{figure}
 
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering\small
 \caption{Toy Colab results, mean $\pm$ sample SD over three training seeds. ID clean-curve RMSE and moment-Gaussian NLL on noisy targets are distinct metrics. Coverage uses a separate 95\% prediction interval and noisy targets. The paper's Figure~1 is qualitative and supplies no directly comparable numeric regional targets.}
 \label{tab:toy}
@@ -187,20 +206,21 @@ Deep Ensemble & $\ToyDeepIDRMSE$ & $\ToyDeepIDNLL$ & $\ToyDeepLeftCoverage$\\
 \end{tabular}
 \end{table}
 
-Deep Ensemble left-OOD RMSE is $\ToyDeepLeftRMSE$, compared with $\ToyDeepIDRMSE$ in ID. Its ID/right-OOD noisy 95\% coverages are $\ToyDeepIDCoverage\%$ and $\ToyDeepRightCoverage\%$, respectively. Every method/seed has zero left coverage in both environments. Exact-mixture Deep Ensemble NLL is 5,469.82 $\pm$ 5,062.57 in ID and approximately $4.98\times10^6$ on the left; the reported moment-matched NLL is a different density approximation. Full regional RMSE/NLL/coverage/width/component tables, including these large failures, are retained.
+Deep Ensemble left-OOD RMSE is $\ToyDeepLeftRMSE$, compared with $\ToyDeepIDRMSE$ in ID. Its ID/right-OOD noisy 95\% coverages are $\ToyDeepIDCoverage\%$ and $\ToyDeepRightCoverage\%$, respectively. Every method/seed has zero left coverage in both environments. Exact-mixture Deep Ensemble NLL is 5,469.82 $\pm$ 5,062.57 in ID and $(4.98\pm4.31)\times10^6$ on the left; the reported moment-matched NLL is a different density approximation. Full regional RMSE/NLL/coverage/width/component tables, including these large failures, are retained.
 
+\clearpage
 \subsection{Figure 2(a): probabilistic classification quality}
-Figure~\ref{fig:mnist} shows all tested sizes; Table~\ref{tab:mnist} gives $M=5$. Error, NLL and paper-normalized Brier scores favor ensembles over the sampled dropout baseline in this protocol. For reference, the original Figure~2(a) plots a larger ensemble-size range and reports qualitative ordering; it does not supply an exact matching CSV for our ten-epoch/holdout setup.
+Figure~\ref{fig:mnist} shows all tested sizes; Table~\ref{tab:mnist} gives $M=5$. Error, NLL and paper-normalized Brier scores favor ensembles over the sampled dropout baseline in this protocol. For reference, the original Figure~2(a) plots a larger ensemble-size range and reports qualitative ordering; our comparison in Table~\ref{tab:comparison} uses visual estimates at the shared size $M=5$.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{figures/figure2a_mnist_colab.pdf}
-\caption{Actual Colab Figure~2(a) reproduction: MNIST classification error, NLL and $1/K$-normalized Brier score versus $M=1,2,3,4,5$. Each point aggregates run seeds 42,123,2026; error bars are sample SD, not confidence intervals. MC Dropout uses $M$ stochastic passes of one model per seed.}
+\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth]{figures/figure2a_mnist_colab.pdf}}
+\caption{Colab Figure~2(a) reproduction: MNIST classification error, NLL and $1/K$-normalized Brier score versus $M=1,2,3,4,5$. Each point aggregates run seeds 42,123,2026; error bars are sample SD, not confidence intervals. MC Dropout uses $M$ stochastic passes of one model per seed.}
 \label{fig:mnist}
 \end{figure}
 
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering\small
 \caption{MNIST Colab, $M=5$, mean $\pm$ sample SD over three seeds. Error is a percentage; NLL is in nats; Brier includes $1/K$. Training budget, split and ensemble-size range differ from the original Figure~2(a).}
 \label{tab:mnist}
@@ -212,20 +232,21 @@ MC Dropout & $\MNISTDropoutError$ & $\MNISTDropoutNLL$ & $\MNISTDropoutBrier$\\\
 \end{tabular}
 \end{table}
 
-The accuracies are $\MNISTEnsembleAccuracy\%$, $\MNISTRandomAccuracy\%$, $\MNISTATAccuracy\%$ and $\MNISTDropoutAccuracy\%$. Improvement is not universally monotonic: AT mean error rises from 1.363\% at $M=4$ to 1.390\% at $M=5$, and dropout from 2.670\% to 2.680\%. We report these small reversals without a significance claim.
+The accuracies are $\MNISTEnsembleAccuracy\%$, $\MNISTRandomAccuracy\%$, $\MNISTATAccuracy\%$ and $\MNISTDropoutAccuracy\%$. Improvement is not universally monotonic: from $M=4$ to $M=5$, AT error changes from $1.363\pm0.095\%$ to $\MNISTATError\%$, and dropout error from $2.670\pm0.197\%$ to $\MNISTDropoutError\%$. Both changes are smaller than the corresponding across-seed standard deviations.
 
+\clearpage
 \subsection{Figure 3(a): unseen classes and residual overconfidence}
 Figure~\ref{fig:ood} and Table~\ref{tab:ood} use exactly the Figure~2(a) Colab checkpoints. NotMNIST mean entropy rises from $M=1$ to 5 more for each ensemble variant than for dropout. Some letters still receive low-entropy predictions.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{figures/figure3a_ood_colab.pdf}
-\caption{Actual Colab Figure~3(a) reproduction. Top row: 10,000 MNIST digits (ID); bottom row: 18,724 valid NotMNIST letters (OOD). Columns: Ensemble, +R, +AT, MC Dropout. Curves use $M=1,3,5$, whereas the original shows $M=1,5,10$. Histograms share 50 bins on $[0,\log10]$, normalize each seed to unit area, then average the three densities. Scales are shared within each row.}
+\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth]{figures/figure3a_ood_colab.pdf}}
+\caption{Colab Figure~3(a) reproduction. Top row: 10,000 MNIST digits (ID); bottom row: 18,724 valid NotMNIST letters (OOD). Columns: Ensemble, +R, +AT, MC Dropout. Curves use $M=1,3,5$, whereas the original shows $M=1,5,10$. Histograms share 50 bins on $[0,\log10]$, normalize each seed to unit area, then average the three densities. Scales are shared within each row.}
 \label{fig:ood}
 \end{figure}
 
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering\small
 \caption{Added OOD analyses at $M=5$ (not original Figure~3(a) numeric metrics). Mean $\pm$ sample SD, $n=3$. Gap is mean OOD minus mean ID entropy in nats. AUROC treats MNIST as 0, NotMNIST as 1 and higher entropy as more OOD-like.}
 \label{tab:ood}
@@ -237,20 +258,23 @@ MC Dropout & $\OODDropoutOOD$ & $\OODDropoutGap$ & $\OODDropoutAUROC$\\\bottomru
 \end{tabular}
 \end{table}
 
-Local supplementary $M=5$ AUROCs are 0.9544 $\pm$ 0.0106, 0.9433 $\pm$ 0.0219, 0.9653 $\pm$ 0.0060 and 0.7860 $\pm$ 0.1115 in the same method order. The negative local Ensemble $M=1$, seed 123 AUROC of 0.3790 is retained. OOD digit accuracy is not defined for letter labels outside the ten digit classes. All 36 MNIST accuracy/NLL/Brier consistency comparisons in the actual Colab OOD evidence match their own classifier run within the original tolerances.
+Local supplementary $M=5$ AUROCs are 0.9544 $\pm$ 0.0106, 0.9433 $\pm$ 0.0219, 0.9653 $\pm$ 0.0060 and 0.7860 $\pm$ 0.1115 in the same method order. For the local ensemble at $M=1$, seed 123 produced an AUROC of 0.3790, below the chance level of 0.5. OOD digit accuracy is not defined for letter labels outside the ten digit classes. All 36 MNIST accuracy/NLL/Brier consistency comparisons in the Colab OOD run match their own classifier run within the original tolerances.
 
+\clearpage
 \section{Discussion}
 \label{sec:discussion}
 Residual low entropy on some letters shows that the classifiers can remain confident on unfamiliar inputs. Overall, the classification and unknown-class results support the paper's qualitative ensemble-versus-dropout direction under our resource-scaled protocol. AT has the lowest mean MNIST NLL/Brier at $M=5$, and often improves OOD separation. Random directions are not equivalent to FGSM: they use the same perturbation scale but do not maximize local loss. At $M=5$, the mean AUROC advantage of AT over the plain ensemble is $0.9668-0.9653=0.0015$, smaller than either across-seed SD (0.0023 and 0.0038). We cannot infer a consistent advantage from these three runs. MSE proxy variance and learned Gaussian variance are distinct uncertainty constructions, and the toy experiment shows that even the latter plus model diversity can fail.
 
-Toy reproduction is partial. The left-side error is large while the learned within-member variance often approaches its floor, and between-member disagreement does not cover shared extrapolation error. Similar ReLU extrapolation and maximum-likelihood variance collapse in data-sparse regions are plausible explanations. These remain hypotheses: no controlled causal ablation was performed. The persistence of zero left coverage locally and on T4 makes the failure robust to this environment comparison, but does not prove its mechanism.
+Both methods have higher MNIST error than the approximate points in the paper, especially MC Dropout. A shorter training budget and the 5,000-image holdout could contribute to this gap. We did not vary them independently, so the experiment establishes the ranking more clearly than the cause of the difference.
+
+Toy reproduction is partial. The 20 training inputs span $[-2.935,3.674]$ after rounding. The gap between the nearest observation and the nominal boundary is therefore about 1.065 units on the left and 0.326 on the right. At $x=-4$, the models already extrapolate more than one unit beyond the nearest input. This asymmetry may help explain why the bands miss more targets on the left. All seeds share the same observations, so changing the initialization cannot test that explanation. The left-side error is large while the learned within-member variance often approaches its floor, and between-member disagreement does not cover shared extrapolation error. Similar ReLU extrapolation and maximum-likelihood variance collapse in data-sparse regions are plausible explanations. These remain hypotheses: no controlled causal ablation was performed. The persistence of zero left coverage locally and on T4 makes the failure robust to this environment comparison, but does not prove its mechanism.
 
 Our scope excludes the original larger ensemble grids, other architectures/datasets and broader calibration studies. Three training seeds and a fixed toy data draw give limited statistical evidence; sample SD is not a significance test. NLL/Brier and OOD rankings cannot alone establish full calibration. Ensemble training/storage scales with the number of networks, whereas MC Dropout shares one network's parameters but still requires multiple forward passes. Saved invocation times use unequal scopes and do not constitute a compute-efficiency benchmark. Software and GPU differences are plausible contributors to local/Colab discrepancies; we did not isolate them experimentally. 
 With more compute, we would repeat the toy experiment on independently drawn training sets, holding the optimizer fixed. Comparing left-side coverage across these draws would test whether the failure depends on sparse observations near the boundary. We would also extend the OOD comparison to $M=10$ with more seeds to test whether the small AT advantage persists.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We reproduced three selected Deep Ensembles experiments with three seeds and verified actual T4 evidence. Classification and MNIST/NotMNIST uncertainty show the expected qualitative ensemble advantage under the tested budget. Toy regression provides a substantive counterexample to uniformly reliable extrapolation: left-OOD coverage fails in every run. The appropriate conclusion is a limited, transparent reproduction with documented successes and failures, not an exact or complete replication of the paper.
+We reproduced three selected Deep Ensembles experiments with three seeds and verified the T4 run records. Classification and MNIST/NotMNIST uncertainty show the expected qualitative ensemble advantage under the tested budget. Toy regression provides a substantive counterexample to uniformly reliable extrapolation: left-OOD coverage fails in every run. The appropriate conclusion is a limited, transparent reproduction with documented successes and failures, not an exact or complete replication of the paper.
 
 \section*{Contributions}
 Ali Gökmen Kuda\c{s} and Mehmet Atahan Külekçi worked jointly on the mathematical derivations, PyTorch implementation and experimental design. Together we ran the toy regression, MNIST classification and NotMNIST evaluation, interpreted the results across seeds, and prepared the figures, report and presentation.

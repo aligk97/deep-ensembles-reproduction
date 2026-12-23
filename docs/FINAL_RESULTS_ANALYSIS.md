@@ -116,7 +116,7 @@ All 10,000 MNIST test images and all 18,724 readable NotMNIST small images are i
 | Ensemble + AT | 0.9653 ± 0.0060 | 0.9668 ± 0.0023 | 0.9483 ± 0.0050 | 0.9426 ± 0.0153 |
 | MC Dropout | 0.7860 ± 0.1115 | 0.7779 ± 0.0736 | 0.4312 ± 0.1530 | 0.4192 ± 0.1189 |
 
-The negative local Ensemble M=1, seed=123 AUROC **0.379028** remains in the raw table. Low entropy on some OOD examples shows residual overconfidence; a high mean AUROC does not guarantee every OOD image receives high uncertainty. At M=5 the Colab +AT/Ensemble AUROC difference is small relative to some seed spreads, so we do not claim significant superiority. The mean entropy increase from M=1 to 5 is larger for each ensemble variant than for dropout in this selected dataset/setting; this supports the paper's qualitative direction without universal claims.
+The below-chance local Ensemble M=1, seed=123 AUROC **0.379028** remains in the raw table. Low entropy on some OOD examples shows residual overconfidence; a high mean AUROC does not guarantee every OOD image receives high uncertainty. At M=5 the Colab +AT/Ensemble AUROC difference is small relative to some seed spreads, so we do not claim significant superiority. The mean entropy increase from M=1 to 5 is larger for each ensemble variant than for dropout in this selected dataset/setting; this supports the paper's qualitative direction without universal claims.
 
 ### Actual ordering correction evidence
 
